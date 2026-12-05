@@ -25,9 +25,7 @@
   .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
   .grid a{ display:block; border-radius:12px; overflow:hidden; background:var(--card);
            border:1px solid var(--line); text-decoration:none; color:var(--ink); }
-  .grid .ph{ aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
-             background:linear-gradient(135deg,#d8cfc0,#b8c4bb); color:#4c463e;
-             font-size:.85rem; letter-spacing:.1em; }
+  .grid img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
   .grid .cap{ padding:10px 14px; font-size:.85rem; color:var(--muted); }
   .links{ display:flex; flex-wrap:wrap; gap:10px; }
   .links a{ border:1px solid var(--line); background:var(--card); color:var(--ink);
@@ -46,24 +44,23 @@
 
   <h2>PHOTOS</h2>
   <div class="grid">
-    <!-- TODO: Instagramの写真に差し替え。各カードはInstagramの投稿へのリンクにする -->
-    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
-      <div class="ph">PHOTO 1</div><div class="cap">Instagramで見る</div>
+    <a href="https://www.instagram.com/p/DezKG1VSj2C/" target="_blank" rel="noopener">
+      <img src="images/signal-night.jpg" alt="夜の信号機"><div class="cap">夜の信号機 — かえりみち</div>
     </a>
-    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
-      <div class="ph">PHOTO 2</div><div class="cap">Instagramで見る</div>
+    <a href="https://www.instagram.com/p/DQb6n0nktNn/" target="_blank" rel="noopener">
+      <img src="images/ferry-serkan.jpg" alt="フェリーのSerkanさん"><div class="cap">#どこかへかえりたい — Serkan</div>
     </a>
-    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
-      <div class="ph">PHOTO 3</div><div class="cap">Instagramで見る</div>
+    <a href="https://www.instagram.com/p/DXGdrU-Ebri/" target="_blank" rel="noopener">
+      <img src="images/sapporo-snow-airport.jpg" alt="吹雪の空港"><div class="cap">吹雪の空港 — 札幌</div>
     </a>
-    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
-      <div class="ph">PHOTO 4</div><div class="cap">Instagramで見る</div>
+    <a href="https://www.instagram.com/p/DFK9pVsyjpi/" target="_blank" rel="noopener">
+      <img src="images/tokyo-tower-reflection.jpg" alt="東京タワーの反射"><div class="cap">東京タワーの反射</div>
     </a>
-    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
-      <div class="ph">PHOTO 5</div><div class="cap">Instagramで見る</div>
+    <a href="https://www.instagram.com/p/DGQWKr5yBPq/" target="_blank" rel="noopener">
+      <img src="images/snowy-night-street.jpg" alt="雪の夜の帰り道"><div class="cap">雪の夜の帰り道</div>
     </a>
-    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
-      <div class="ph">PHOTO 6</div><div class="cap">Instagramで見る</div>
+    <a href="https://www.instagram.com/p/DQbyBzVkqv5/" target="_blank" rel="noopener">
+      <img src="images/okayama-tram.jpg" alt="岡山の路面電車"><div class="cap">大都会岡山</div>
     </a>
   </div>
 
