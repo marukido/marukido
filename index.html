@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>marukido — Portfolio</title>
+<meta name="description" content="marukidoのポートフォリオ。油断している">
+<style>
+  :root{
+    --bg:#faf8f5; --ink:#22201d; --muted:#7a756e; --line:#e5e0d8; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#171512; --ink:#ece8e1; --muted:#a39c92; --line:#33302a; --card:#201e1a; }
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--ink);
+        font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+        line-height:1.7; }
+  .wrap{ max-width:880px; margin:0 auto; padding:48px 20px 64px; }
+  header{ text-align:center; padding:32px 0 40px; }
+  header h1{ font-size:2rem; letter-spacing:.12em; font-weight:600; }
+  header p{ color:var(--muted); margin-top:8px; font-size:.95rem; }
+  h2{ font-size:1rem; letter-spacing:.2em; color:var(--muted);
+      border-bottom:1px solid var(--line); padding-bottom:8px; margin:40px 0 20px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
+  .grid a{ display:block; border-radius:12px; overflow:hidden; background:var(--card);
+           border:1px solid var(--line); text-decoration:none; color:var(--ink); }
+  .grid .ph{ aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+             background:linear-gradient(135deg,#d8cfc0,#b8c4bb); color:#4c463e;
+             font-size:.85rem; letter-spacing:.1em; }
+  .grid .cap{ padding:10px 14px; font-size:.85rem; color:var(--muted); }
+  .links{ display:flex; flex-wrap:wrap; gap:10px; }
+  .links a{ border:1px solid var(--line); background:var(--card); color:var(--ink);
+            padding:10px 18px; border-radius:999px; text-decoration:none; font-size:.9rem; }
+  .links a:hover{ border-color:var(--muted); }
+  footer{ text-align:center; color:var(--muted); font-size:.8rem; margin-top:56px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>marukido</h1>
+    <!-- TODO: 一言プロフィール -->
+    <p>油断している</p>
+  </header>
+
+  <h2>PHOTOS</h2>
+  <div class="grid">
+    <!-- TODO: Instagramの写真に差し替え。各カードはInstagramの投稿へのリンクにする -->
+    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
+      <div class="ph">PHOTO 1</div><div class="cap">Instagramで見る</div>
+    </a>
+    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
+      <div class="ph">PHOTO 2</div><div class="cap">Instagramで見る</div>
+    </a>
+    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
+      <div class="ph">PHOTO 3</div><div class="cap">Instagramで見る</div>
+    </a>
+    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
+      <div class="ph">PHOTO 4</div><div class="cap">Instagramで見る</div>
+    </a>
+    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
+      <div class="ph">PHOTO 5</div><div class="cap">Instagramで見る</div>
+    </a>
+    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">
+      <div class="ph">PHOTO 6</div><div class="cap">Instagramで見る</div>
+    </a>
+  </div>
+
+  <h2>LINKS</h2>
+  <div class="links">
+    <!-- TODO: 各アカウントのURLに差し替え -->
+    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://x.com/marukido" target="_blank" rel="noopener">X</a>
+    <a href="https://marukido.tumblr.com/" target="_blank" rel="noopener">Tumblr</a>
+    <a href="https://github.com/marukido" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <footer>© 2026 marukido</footer>
+</div>
+</body>
+</html>
