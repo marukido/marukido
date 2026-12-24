@@ -2,525 +2,433 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>marukido — Portfolio</title>
-<meta name="description" content="marukidoのポートフォリオ。油断している">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marukido</title>
+<meta name="description" content="marukido — 油断している">
 <style>
-  :root{
-    --bg:#faf8f5; --ink:#22201d; --muted:#7a756e; --line:#e5e0d8; --card:#ffffff;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#171512; --ink:#ece8e1; --muted:#a39c92; --line:#33302a; --card:#201e1a; }
-  }
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  body{ background:var(--bg); color:var(--ink);
-        font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
-        line-height:1.7; }
-  .wrap{ max-width:880px; margin:0 auto; padding:48px 20px 64px; }
-  header{ text-align:center; padding:32px 0 40px; }
-  header h1{ font-size:2rem; letter-spacing:.12em; font-weight:600; }
-  header p{ color:var(--muted); margin-top:8px; font-size:.95rem; }
-  h2{ font-size:1rem; letter-spacing:.2em; color:var(--muted);
-      border-bottom:1px solid var(--line); padding-bottom:8px; margin:40px 0 20px; }
-  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; }
-  .grid a{ display:block; border-radius:12px; overflow:hidden; background:var(--card);
-           border:1px solid var(--line); text-decoration:none; color:var(--ink); }
-  .grid img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
-  .grid .cap{ padding:10px 14px; font-size:.85rem; color:var(--muted); }
-  .links{ display:flex; flex-wrap:wrap; gap:10px; }
-  .links a{ border:1px solid var(--line); background:var(--card); color:var(--ink);
-            padding:10px 18px; border-radius:999px; text-decoration:none; font-size:.9rem; }
-  .links a:hover{ border-color:var(--muted); }
-  footer{ text-align:center; color:var(--muted); font-size:.8rem; margin-top:56px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0f;color:#d8d8d8;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{text-align:center;padding:72px 20px 40px}
+header h1{font-size:34px;font-weight:600;letter-spacing:.14em;color:#f2f2f2}
+header .profile{margin-top:10px;color:#9a9a9a;font-size:15px;letter-spacing:.2em}
+header nav{margin-top:22px;display:flex;gap:26px;justify-content:center;font-size:14px}
+header nav a{color:#bdbdbd;border-bottom:1px solid #3a3a3a;padding-bottom:2px}
+header nav a:hover{color:#fff;border-color:#e8b34b}
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+section{margin-top:56px}
+h2{font-size:17px;font-weight:600;letter-spacing:.3em;color:#f2f2f2;text-align:center}
+h2 .count{color:#8a8a8a;font-size:13px;letter-spacing:.1em;margin-left:10px}
+.carousel-wrap{position:relative;max-width:920px;margin:28px auto 0}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;text-align:center}
+.slide img{max-width:100%;max-height:74vh;object-fit:contain;background:#161618}
+.slide figcaption{margin-top:14px;display:flex;gap:16px;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slide .cap{font-size:15px;color:#e6e6e6}
+.slide .date{font-size:12px;color:#8a8a8a;letter-spacing:.08em}
+.nav-btn{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+border:1px solid #3a3a3a;background:rgba(20,20,22,.75);color:#e6e6e6;font-size:20px;cursor:pointer;z-index:2}
+.nav-btn:hover{border-color:#e8b34b;color:#fff}
+#prevBtn{left:10px}#nextBtn{right:10px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dot{width:8px;height:8px;border-radius:50%;border:none;background:#3d3d3d;cursor:pointer;padding:0}
+.dot.active{background:#e8b34b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px auto 30px;max-width:920px}
+.chip{border:1px solid #3a3a3a;background:transparent;color:#bdbdbd;border-radius:999px;
+padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:#e8b34b;color:#fff}
+.chip.active{background:#e8b34b;border-color:#e8b34b;color:#141414;font-weight:600}
+.chip .n{opacity:.65;font-size:11px;margin-left:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 20px}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#161618;display:block}
+.card .spr{width:100%;aspect-ratio:1/1;background-color:#161618;background-size:600% 1000%;background-repeat:no-repeat}
+.card .meta{padding:10px 2px 0}
+.card .label{font-size:13.5px;color:#e6e6e6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .sub{margin-top:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card .date{font-size:11.5px;color:#8a8a8a;letter-spacing:.06em}
+.tag{font-size:11px;color:#e8b34b;border:1px solid #4a3d22;border-radius:999px;padding:1px 8px}
+.card.hidden{display:none}
+footer{text-align:center;color:#666;font-size:12px;padding:30px 20px 50px;letter-spacing:.1em}
+@media(max-width:640px){
+ header{padding:48px 16px 28px}header h1{font-size:27px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+ .slide img{max-height:62vh}.nav-btn{width:36px;height:36px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>marukido</h1>
-    <!-- TODO: 一言プロフィール -->
-    <p>油断している</p>
-  </header>
-
-    <h2>PHOTOS — 2026</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/DfZpzlNSyuR/" target="_blank" rel="noopener">
-      <img src="images/mother-beach.jpg" alt="9年経過した。" loading="lazy"><div class="cap">9年経過した。</div>
-    </a>
-    <a href="https://www.instagram.com/p/De3OLgzkkIS/" target="_blank" rel="noopener">
-      <img src="images/morning-walk.jpg" alt="【日記】2026/10/24" loading="lazy"><div class="cap">【日記】2026/10/24</div>
-    </a>
-    <a href="https://www.instagram.com/p/DezKG1VSj2C/" target="_blank" rel="noopener">
-      <img src="images/signal-night.jpg" alt="すごい、サイバーパンキッシュな何某ぽいやつ撮" loading="lazy"><div class="cap">すごい、サイバーパンキッシュな何某ぽいやつ撮</div>
-    </a>
-    <a href="https://www.instagram.com/p/DdJgwEeibzP/" target="_blank" rel="noopener">
-      <img src="images/roost-drawings.jpg" alt="RoostというPostpet的？な伝書鳩ア" loading="lazy"><div class="cap">RoostというPostpet的？な伝書鳩ア</div>
-    </a>
-    <a href="https://www.instagram.com/p/DdIwOdgkQMV/" target="_blank" rel="noopener">
-      <img src="images/turkish-coffee.jpg" alt="トルコ🇹🇷珈琲、おいしかった。" loading="lazy"><div class="cap">トルコ🇹🇷珈琲、おいしかった。</div>
-    </a>
-    <a href="https://www.instagram.com/p/DXGdrU-Ebri/" target="_blank" rel="noopener">
-      <img src="images/sapporo-snow-airport.jpg" alt="札幌行ったらたくさん雪が降った。" loading="lazy"><div class="cap">札幌行ったらたくさん雪が降った。</div>
-    </a>
-    <a href="https://www.instagram.com/p/DW3Ub5pkZ4D/" target="_blank" rel="noopener">
-      <img src="images/healthy-meal.jpg" alt="健康的な食事です。見習わねば。" loading="lazy"><div class="cap">健康的な食事です。見習わねば。</div>
-    </a>
-    <a href="https://www.instagram.com/p/DTpryRcEiXl/" target="_blank" rel="noopener">
-      <img src="images/fixing-locks.jpg" alt="1. fixing the locks" loading="lazy"><div class="cap">1. fixing the locks</div>
-    </a>
-  </div>
-
-  <h2>2025</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/DRliD_fkj2n/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-11-27-02.jpg" alt="1ヶ月半くらい臨時休業していた大好きなキヤッ" loading="lazy"><div class="cap">1ヶ月半くらい臨時休業していた大好きなキヤッ</div>
-    </a>
-    <a href="https://www.instagram.com/p/DQb6n0nktNn/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-10-30-04.jpg" alt="シリーズ" loading="lazy"><div class="cap">シリーズ</div>
-    </a>
-    <a href="https://www.instagram.com/p/DQRUwJdku4M/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-10-26-06.jpg" alt="姫路セントラルパーク初めて訪れた。" loading="lazy"><div class="cap">姫路セントラルパーク初めて訪れた。</div>
-    </a>
-    <a href="https://www.instagram.com/p/DJ_CqkMSat2/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-05-22-10.jpg" alt="先日のタプタニコフ•チャレンジ" loading="lazy"><div class="cap">先日のタプタニコフ•チャレンジ</div>
-    </a>
-    <a href="https://www.instagram.com/p/DHBAIo5SiFq/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-03-10-14.jpg" alt="2025/03/10" loading="lazy"><div class="cap">2025/03/10</div>
-    </a>
-    <a href="https://www.instagram.com/p/DFRhcDMy5FU/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-01-25-21.jpg" alt="ヨパライテの帰り道。" loading="lazy"><div class="cap">ヨパライテの帰り道。</div>
-    </a>
-    <a href="https://www.instagram.com/p/DFK9pVsyjpi/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-01-23-22.jpg" alt="エレベーター待つのが嫌で、東京タワー🗼のメイ" loading="lazy"><div class="cap">エレベーター待つのが嫌で、東京タワー🗼のメイ</div>
-    </a>
-    <a href="https://www.instagram.com/p/DEe_YcaSK47/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-01-06-27.jpg" alt="イスタンブル地下宮殿" loading="lazy"><div class="cap">イスタンブル地下宮殿</div>
-    </a>
-    <a href="https://www.instagram.com/p/DEe4SjRSbSa/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-01-06-29.jpg" alt="イスタンブルブルー" loading="lazy"><div class="cap">イスタンブルブルー</div>
-    </a>
-    <a href="https://www.instagram.com/p/DEe3TlVyaO8/" target="_blank" rel="noopener">
-      <img src="images/y2025-2025-01-06-31.jpg" alt="みんなのおきちゃん" loading="lazy"><div class="cap">みんなのおきちゃん</div>
-    </a>
-  </div>
-
-  <h2>2024</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/DEPxE9RSO-c/" target="_blank" rel="noopener">
-      <img src="images/best2024-16.jpg" alt="良いお年をを。" loading="lazy"><div class="cap">良いお年をを。</div>
-    </a>
-    <a href="https://www.instagram.com/p/C5OQEXDykrW/" target="_blank" rel="noopener">
-      <img src="images/swap2024-1.jpg" alt="イスタンブールで待っててくれた。" loading="lazy"><div class="cap">イスタンブールで待っててくれた。</div>
-    </a>
-    <a href="https://www.instagram.com/p/DCOH2TSyI9g/" target="_blank" rel="noopener">
-      <img src="images/best2024-09.jpg" alt="ヨパライの記録" loading="lazy"><div class="cap">ヨパライの記録</div>
-    </a>
-    <a href="https://www.instagram.com/p/DCEoTD6SY11/" target="_blank" rel="noopener">
-      <img src="images/best2024-06.jpg" alt="母上が亡くなる日の朝。美しかったね。" loading="lazy"><div class="cap">母上が亡くなる日の朝。美しかったね。</div>
-    </a>
-    <a href="https://www.instagram.com/p/DBi0Og6yag_/" target="_blank" rel="noopener">
-      <img src="images/best2024-04.jpg" alt="River" loading="lazy"><div class="cap">River</div>
-    </a>
-    <a href="https://www.instagram.com/p/C7bLoIvyVNm/" target="_blank" rel="noopener">
-      <img src="images/best2024-05.jpg" alt="わたしの太陽" loading="lazy"><div class="cap">わたしの太陽</div>
-    </a>
-    <a href="https://www.instagram.com/p/C5PzoJBSYSi/" target="_blank" rel="noopener">
-      <img src="images/best2024-02.jpg" alt="2024.3.16 岡山→KIX→上海" loading="lazy"><div class="cap">2024.3.16 岡山→KIX→上海</div>
-    </a>
-    <a href="https://www.instagram.com/p/C5P1kelSPsV/" target="_blank" rel="noopener">
-      <img src="images/best2024-13.jpg" alt="2024.3.16 KIX→PVG" loading="lazy"><div class="cap">2024.3.16 KIX→PVG</div>
-    </a>
-    <a href="https://www.instagram.com/p/C5ORJBJyjBF/" target="_blank" rel="noopener">
-      <img src="images/best2024-14.jpg" alt="イスタンブールに着陸するとき、懐かしかった。" loading="lazy"><div class="cap">イスタンブールに着陸するとき、懐かしかった。</div>
-    </a>
-    <a href="https://www.instagram.com/p/C3VWuO3vQvN/" target="_blank" rel="noopener">
-      <img src="images/best2024-10.jpg" alt="あおちゃんのビゾフレックスすげえ！！！" loading="lazy"><div class="cap">あおちゃんのビゾフレックスすげえ！！！</div>
-    </a>
-  </div>
-
-  <h2>2023</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/C0tusCrygv-/" target="_blank" rel="noopener">
-      <img src="images/best2023-10.jpg" alt="夜の大都会岡山、雨降りの日はなんだかずるいね" loading="lazy"><div class="cap">夜の大都会岡山、雨降りの日はなんだかずるいね</div>
-    </a>
-    <a href="https://www.instagram.com/p/CwWxq_QSTrs/" target="_blank" rel="noopener">
-      <img src="images/best2023-06.jpg" alt="ビオラ発表会のときにいただいたお花をアレ、夜" loading="lazy"><div class="cap">ビオラ発表会のときにいただいたお花をアレ、夜</div>
-    </a>
-    <a href="https://www.instagram.com/p/Cu_3EpzS-h0/" target="_blank" rel="noopener">
-      <img src="images/best2023-04.jpg" alt="アレ、ハレのヒ" loading="lazy"><div class="cap">アレ、ハレのヒ</div>
-    </a>
-    <a href="https://www.instagram.com/p/CugegsYSEen/" target="_blank" rel="noopener">
-      <img src="images/best2023-15.jpg" alt="キヤッスルに行ったら「すっぽんの赤ちゃん入れ" loading="lazy"><div class="cap">キヤッスルに行ったら「すっぽんの赤ちゃん入れ</div>
-    </a>
-    <a href="https://www.instagram.com/p/CprhZBkP2gF/" target="_blank" rel="noopener">
-      <img src="images/best2023-02.jpg" alt="GORUCK A Ryugo 氏" loading="lazy"><div class="cap">GORUCK A Ryugo 氏</div>
-    </a>
-    <a href="https://www.instagram.com/p/Cpbu3UUvNzP/" target="_blank" rel="noopener">
-      <img src="images/best2023-03.jpg" alt="おかっぱのヒトがゆっくりとした動きでランチの" loading="lazy"><div class="cap">おかっぱのヒトがゆっくりとした動きでランチの</div>
-    </a>
-    <a href="https://www.instagram.com/p/CpbvesWPw1q/" target="_blank" rel="noopener">
-      <img src="images/best2023-16.jpg" alt="珈琲淹れてくれてる間にワインワイン👍" loading="lazy"><div class="cap">珈琲淹れてくれてる間にワインワイン👍</div>
-    </a>
-    <a href="https://www.instagram.com/p/Coujs23PRCS/" target="_blank" rel="noopener">
-      <img src="images/best2023-01.jpg" alt="【日記】2023/02/16" loading="lazy"><div class="cap">【日記】2023/02/16</div>
-    </a>
-    <a href="https://www.instagram.com/p/CovW4F6yagH/" target="_blank" rel="noopener">
-      <img src="images/best2023-07.jpg" alt="このフタリは白黒が似合う" loading="lazy"><div class="cap">このフタリは白黒が似合う</div>
-    </a>
-    <a href="https://www.instagram.com/p/CndfJOqvIB7/" target="_blank" rel="noopener">
-      <img src="images/best2023-13.jpg" alt="先日行ったbibにいさんのbib屋さん、大層" loading="lazy"><div class="cap">先日行ったbibにいさんのbib屋さん、大層</div>
-    </a>
-  </div>
-
-  <h2>2022</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/CiICvmyLd83/" target="_blank" rel="noopener">
-      <img src="images/best2022-06.jpg" alt="一時抹消登録したまま3年間放置していたフィガ" loading="lazy"><div class="cap">一時抹消登録したまま3年間放置していたフィガ</div>
-    </a>
-    <a href="https://www.instagram.com/p/ChgYWHaPCUh/" target="_blank" rel="noopener">
-      <img src="images/best2022-07.jpg" alt="運転しててなんか右目の端がチラチラするなあと" loading="lazy"><div class="cap">運転しててなんか右目の端がチラチラするなあと</div>
-    </a>
-    <a href="https://www.instagram.com/p/ChOm6hULZyn/" target="_blank" rel="noopener">
-      <img src="images/best2022-05.jpg" alt="ウミノヒ" loading="lazy"><div class="cap">ウミノヒ</div>
-    </a>
-    <a href="https://www.instagram.com/p/ChKTL7HP1XK/" target="_blank" rel="noopener">
-      <img src="images/best2022-04.jpg" alt="22サイ〜28サイ" loading="lazy"><div class="cap">22サイ〜28サイ</div>
-    </a>
-    <a href="https://www.instagram.com/p/CdyI_hpvfhY/" target="_blank" rel="noopener">
-      <img src="images/best2022-01.jpg" alt="Jordan家のおもしろ系の人人もこにちは！" loading="lazy"><div class="cap">Jordan家のおもしろ系の人人もこにちは！</div>
-    </a>
-    <a href="https://www.instagram.com/p/CdyHfTBP-ZE/" target="_blank" rel="noopener">
-      <img src="images/best2022-08.jpg" alt="ほぼ一年前のすらちゃん、一年前もだけど今は更" loading="lazy"><div class="cap">ほぼ一年前のすらちゃん、一年前もだけど今は更</div>
-    </a>
-    <a href="https://www.instagram.com/p/CdYWed2vSSH/" target="_blank" rel="noopener">
-      <img src="images/best2022-15.jpg" alt="アメリカ屋さんのアメリケンボーイと白石" loading="lazy"><div class="cap">アメリカ屋さんのアメリケンボーイと白石</div>
-    </a>
-    <a href="https://www.instagram.com/p/CcuDNhlPrPC/" target="_blank" rel="noopener">
-      <img src="images/best2022-03.jpg" alt="自撮りしようと奮闘している様子" loading="lazy"><div class="cap">自撮りしようと奮闘している様子</div>
-    </a>
-    <a href="https://www.instagram.com/p/CaR3MoSFj_B/" target="_blank" rel="noopener">
-      <img src="images/best2022-12.jpg" alt="16:50羽田発岡山行きのJALJALに乗っ" loading="lazy"><div class="cap">16:50羽田発岡山行きのJALJALに乗っ</div>
-    </a>
-    <a href="https://www.instagram.com/p/CjA53IRv8Ho/" target="_blank" rel="noopener">
-      <img src="images/swap2022-1.jpg" alt="「真夏の夜の夢」20周年" loading="lazy"><div class="cap">「真夏の夜の夢」20周年</div>
-    </a>
-  </div>
-
-  <h2>2021</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/CWnW7TUPuVU/" target="_blank" rel="noopener">
-      <img src="images/best2021-06.jpg" alt="茶色いピクミン" loading="lazy"><div class="cap">茶色いピクミン</div>
-    </a>
-    <a href="https://www.instagram.com/p/CWnnS9TPTbS/" target="_blank" rel="noopener">
-      <img src="images/best2021-12.jpg" alt="旧船木鉄道 大棚トンネル" loading="lazy"><div class="cap">旧船木鉄道 大棚トンネル</div>
-    </a>
-    <a href="https://www.instagram.com/p/CT93x5QhXxd/" target="_blank" rel="noopener">
-      <img src="images/best2021-14.jpg" alt="【日記】2021/09/18" loading="lazy"><div class="cap">【日記】2021/09/18</div>
-    </a>
-    <a href="https://www.instagram.com/p/CP9PkuClgMO/" target="_blank" rel="noopener">
-      <img src="images/best2021-13.jpg" alt="だいぶ傷やら凹みやら" loading="lazy"><div class="cap">だいぶ傷やら凹みやら</div>
-    </a>
-    <a href="https://www.instagram.com/p/CP0Xw8VljY2/" target="_blank" rel="noopener">
-      <img src="images/best2021-04.jpg" alt="【日記】2021/06/07" loading="lazy"><div class="cap">【日記】2021/06/07</div>
-    </a>
-    <a href="https://www.instagram.com/p/CPicb-gld75/" target="_blank" rel="noopener">
-      <img src="images/best2021-01.jpg" alt="じろちゃん" loading="lazy"><div class="cap">じろちゃん</div>
-    </a>
-    <a href="https://www.instagram.com/p/CNmv3YTleZz/" target="_blank" rel="noopener">
-      <img src="images/best2021-11.jpg" alt="久しぶりに東中山下公園に滞在した日" loading="lazy"><div class="cap">久しぶりに東中山下公園に滞在した日</div>
-    </a>
-    <a href="https://www.instagram.com/p/CNWmKwFlwyQ/" target="_blank" rel="noopener">
-      <img src="images/best2021-07.jpg" alt="寝てるようで寝てないおもち氏" loading="lazy"><div class="cap">寝てるようで寝てないおもち氏</div>
-    </a>
-    <a href="https://www.instagram.com/p/CLb-BaWlyxC/" target="_blank" rel="noopener">
-      <img src="images/best2021-10.jpg" alt="Sıla" loading="lazy"><div class="cap">Sıla</div>
-    </a>
-    <a href="https://www.instagram.com/p/CKul4weFwq9/" target="_blank" rel="noopener">
-      <img src="images/best2021-08.jpg" alt="単色かと思っていた干涸びた土の色はよく見ると" loading="lazy"><div class="cap">単色かと思っていた干涸びた土の色はよく見ると</div>
-    </a>
-  </div>
-
-  <h2>2020</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/CHFqEckFgLF/" target="_blank" rel="noopener">
-      <img src="images/best2020-14.jpg" alt="備中松山城" loading="lazy"><div class="cap">備中松山城</div>
-    </a>
-    <a href="https://www.instagram.com/p/CHEdoglF-aC/" target="_blank" rel="noopener">
-      <img src="images/best2020-12.jpg" alt="日本昔ばなしの夫婦岩、じろちゃんピオーネの故" loading="lazy"><div class="cap">日本昔ばなしの夫婦岩、じろちゃんピオーネの故</div>
-    </a>
-    <a href="https://www.instagram.com/p/CGn6sNrF7aI/" target="_blank" rel="noopener">
-      <img src="images/best2020-01.jpg" alt="有知残の昼知残にお呼ばれ。なんつー贅沢お昼ご" loading="lazy"><div class="cap">有知残の昼知残にお呼ばれ。なんつー贅沢お昼ご</div>
-    </a>
-    <a href="https://www.instagram.com/p/CEghsowFFYk/" target="_blank" rel="noopener">
-      <img src="images/best2020-06.jpg" alt="板の上だと余裕なおもちさん" loading="lazy"><div class="cap">板の上だと余裕なおもちさん</div>
-    </a>
-    <a href="https://www.instagram.com/p/CBIS9xTF1B3/" target="_blank" rel="noopener">
-      <img src="images/swap2020-1.jpg" alt="暑いけど外で色白のヒトビトのモヒートは最高に" loading="lazy"><div class="cap">暑いけど外で色白のヒトビトのモヒートは最高に</div>
-    </a>
-    <a href="https://www.instagram.com/p/B8WNY5Ulom1/" target="_blank" rel="noopener">
-      <img src="images/best2020-05.jpg" alt="おかっぱのヒトとシナジー。ご一緒に来たいと思" loading="lazy"><div class="cap">おかっぱのヒトとシナジー。ご一緒に来たいと思</div>
-    </a>
-    <a href="https://www.instagram.com/p/B7c7gJlFvqz/" target="_blank" rel="noopener">
-      <img src="images/best2020-08.jpg" alt="Hassan" loading="lazy"><div class="cap">Hassan</div>
-    </a>
-    <a href="https://www.instagram.com/p/B7aBpW4lsf9/" target="_blank" rel="noopener">
-      <img src="images/best2020-04.jpg" alt="2020/01/16" loading="lazy"><div class="cap">2020/01/16</div>
-    </a>
-    <a href="https://www.instagram.com/p/B7Dj6-SFWoI/" target="_blank" rel="noopener">
-      <img src="images/best2020-02.jpg" alt="2020/01/08" loading="lazy"><div class="cap">2020/01/08</div>
-    </a>
-    <a href="https://www.instagram.com/p/B64ZxTGFyFS/" target="_blank" rel="noopener">
-      <img src="images/best2020-15.jpg" alt="Jordan🇯🇴 P.P. Omochi 氏" loading="lazy"><div class="cap">Jordan🇯🇴 P.P. Omochi 氏</div>
-    </a>
-  </div>
-
-  <h2>2019</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/B4RGIc6lmbp/" target="_blank" rel="noopener">
-      <img src="images/best2019-15.jpg" alt="2019/10/30 蔭凉寺" loading="lazy"><div class="cap">2019/10/30 蔭凉寺</div>
-    </a>
-    <a href="https://www.instagram.com/p/B3UaCMKl6Mm/" target="_blank" rel="noopener">
-      <img src="images/best2019-02.jpg" alt="2019/10/07" loading="lazy"><div class="cap">2019/10/07</div>
-    </a>
-    <a href="https://www.instagram.com/p/Bz7ddZTlFWT/" target="_blank" rel="noopener">
-      <img src="images/best2019-06.jpg" alt="とてもかわいらしく愉快な人人" loading="lazy"><div class="cap">とてもかわいらしく愉快な人人</div>
-    </a>
-    <a href="https://www.instagram.com/p/ByuxrOxFdlF/" target="_blank" rel="noopener">
-      <img src="images/best2019-07.jpg" alt="Jordan Hiro Bikke氏と小旅行" loading="lazy"><div class="cap">Jordan Hiro Bikke氏と小旅行</div>
-    </a>
-    <a href="https://www.instagram.com/p/B3NLTT9FsF0/" target="_blank" rel="noopener">
-      <img src="images/swap2019-2.jpg" alt="あべちゃんのカレーを食べに行ってつい、飲んじ" loading="lazy"><div class="cap">あべちゃんのカレーを食べに行ってつい、飲んじ</div>
-    </a>
-    <a href="https://www.instagram.com/p/BxlZsVOlE02/" target="_blank" rel="noopener">
-      <img src="images/best2019-04.jpg" alt="【日記】45さいと22さい。22さいのカメラ" loading="lazy"><div class="cap">【日記】45さいと22さい。22さいのカメラ</div>
-    </a>
-    <a href="https://www.instagram.com/p/BxZFK4JnwUa/" target="_blank" rel="noopener">
-      <img src="images/best2019-10.jpg" alt="いいタイミングだったので飲みに行くことに。" loading="lazy"><div class="cap">いいタイミングだったので飲みに行くことに。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BwLlHannqbc/" target="_blank" rel="noopener">
-      <img src="images/best2019-09.jpg" alt="今井ちゃんみたいなJordan Asogi " loading="lazy"><div class="cap">今井ちゃんみたいなJordan Asogi </div>
-    </a>
-    <a href="https://www.instagram.com/p/B6udnU3FF6W/" target="_blank" rel="noopener">
-      <img src="images/swap2019-1.jpg" alt="去年の今頃はLeica様に慣れようと必死だっ" loading="lazy"><div class="cap">去年の今頃はLeica様に慣れようと必死だっ</div>
-    </a>
-    <a href="https://www.instagram.com/p/BtMlKP3HcHy/" target="_blank" rel="noopener">
-      <img src="images/best2019-12.jpg" alt="【日記】1999年1月1日に岡山行きの新幹線" loading="lazy"><div class="cap">【日記】1999年1月1日に岡山行きの新幹線</div>
-    </a>
-  </div>
-
-  <h2>2018</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/BsCI32KHx-O/" target="_blank" rel="noopener">
-      <img src="images/best2018-06.jpg" alt="【日記】12月の頭に「もうgx7使わずライカ" loading="lazy"><div class="cap">【日記】12月の頭に「もうgx7使わずライカ</div>
-    </a>
-    <a href="https://www.instagram.com/p/BqykJhTHE96/" target="_blank" rel="noopener">
-      <img src="images/best2018-15.jpg" alt="もうすぐ" loading="lazy"><div class="cap">もうすぐ</div>
-    </a>
-    <a href="https://www.instagram.com/p/BpZzArYlaoV/" target="_blank" rel="noopener">
-      <img src="images/best2018-02.jpg" alt="いまのわたし、20年前のわたし。同じ服を着て" loading="lazy"><div class="cap">いまのわたし、20年前のわたし。同じ服を着て</div>
-    </a>
-    <a href="https://www.instagram.com/p/BoBFFWmlt6D/" target="_blank" rel="noopener">
-      <img src="images/best2018-16.jpg" alt="カラフルな大都会岡山" loading="lazy"><div class="cap">カラフルな大都会岡山</div>
-    </a>
-    <a href="https://www.instagram.com/p/Bl9iZRulzIS/" target="_blank" rel="noopener">
-      <img src="images/best2018-12.jpg" alt="今井ちゃんぐいぐい、あゆむちゃんにっこし。" loading="lazy"><div class="cap">今井ちゃんぐいぐい、あゆむちゃんにっこし。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BlnFgSrFQPd/" target="_blank" rel="noopener">
-      <img src="images/best2018-03.jpg" alt="【日記】岡山駅から吉備線に乗り、間違えたこと" loading="lazy"><div class="cap">【日記】岡山駅から吉備線に乗り、間違えたこと</div>
-    </a>
-    <a href="https://www.instagram.com/p/BlQZ66_Fedp/" target="_blank" rel="noopener">
-      <img src="images/best2018-13.jpg" alt="【日記】Konishi Koffeeの帰り道" loading="lazy"><div class="cap">【日記】Konishi Koffeeの帰り道</div>
-    </a>
-    <a href="https://www.instagram.com/p/BlCD7vhFJeA/" target="_blank" rel="noopener">
-      <img src="images/best2018-09.jpg" alt="今朝と先週金曜日の朝の足守川笹ヶ瀬川合流点付" loading="lazy"><div class="cap">今朝と先週金曜日の朝の足守川笹ヶ瀬川合流点付</div>
-    </a>
-    <a href="https://www.instagram.com/p/BkgWgiDlyLA/" target="_blank" rel="noopener">
-      <img src="images/best2018-08.jpg" alt="愉快な仲間たち、偶然皆白い。" loading="lazy"><div class="cap">愉快な仲間たち、偶然皆白い。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BiFDrQqlk1J/" target="_blank" rel="noopener">
-      <img src="images/best2018-07.jpg" alt="のりたまうにたまたまたまチーム。チーム海産物" loading="lazy"><div class="cap">のりたまうにたまたまたまチーム。チーム海産物</div>
-    </a>
-  </div>
-
-  <h2>2017</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/BcYv6y7Fm4a/" target="_blank" rel="noopener">
-      <img src="images/best2017-01.jpg" alt="「インスタ映え」を狙うHassan" loading="lazy"><div class="cap">「インスタ映え」を狙うHassan</div>
-    </a>
-    <a href="https://www.instagram.com/p/BbPIcwrFobg/" target="_blank" rel="noopener">
-      <img src="images/best2017-13.jpg" alt="母上が亡くなった。とてもとても可愛らしく、自" loading="lazy"><div class="cap">母上が亡くなった。とてもとても可愛らしく、自</div>
-    </a>
-    <a href="https://www.instagram.com/p/BY2rUrElKFW/" target="_blank" rel="noopener">
-      <img src="images/best2017-04.jpg" alt="こじさんぶちおさんご結婚おめでとう！！" loading="lazy"><div class="cap">こじさんぶちおさんご結婚おめでとう！！</div>
-    </a>
-    <a href="https://www.instagram.com/p/BX4kb1pFC_T/" target="_blank" rel="noopener">
-      <img src="images/best2017-09.jpg" alt="眼力が強めのおヒトに捕獲された" loading="lazy"><div class="cap">眼力が強めのおヒトに捕獲された</div>
-    </a>
-    <a href="https://www.instagram.com/p/BXQFa8RF4Ta/" target="_blank" rel="noopener">
-      <img src="images/best2017-02.jpg" alt="こんな感じの空。西バイパスのココの風景好き。" loading="lazy"><div class="cap">こんな感じの空。西バイパスのココの風景好き。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BXQDtxkFf9l/" target="_blank" rel="noopener">
-      <img src="images/best2017-11.jpg" alt="輝ける桃尻🍑" loading="lazy"><div class="cap">輝ける桃尻🍑</div>
-    </a>
-    <a href="https://www.instagram.com/p/BXNo-FDlECn/" target="_blank" rel="noopener">
-      <img src="images/best2017-08.jpg" alt="「どや？」" loading="lazy"><div class="cap">「どや？」</div>
-    </a>
-    <a href="https://www.instagram.com/p/BWbqyjzljzM/" target="_blank" rel="noopener">
-      <img src="images/best2017-05.jpg" alt="髪の毛ぐるぐるになった。手おおきいな。" loading="lazy"><div class="cap">髪の毛ぐるぐるになった。手おおきいな。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BVcIIG-FJxJ/" target="_blank" rel="noopener">
-      <img src="images/best2017-10.jpg" alt="真ん中のヒト、あの顔文字にそっくし。左のおヒ" loading="lazy"><div class="cap">真ん中のヒト、あの顔文字にそっくし。左のおヒ</div>
-    </a>
-    <a href="https://www.instagram.com/p/BS8mXx4lVFq/" target="_blank" rel="noopener">
-      <img src="images/best2017-06.jpg" alt="かわいいHassan！！" loading="lazy"><div class="cap">かわいいHassan！！</div>
-    </a>
-  </div>
-
-  <h2>2016</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/BOeY4mqgjdq/" target="_blank" rel="noopener">
-      <img src="images/best2016-06.jpg" alt="フローティングタンクで浮いてきた。身体熱い。" loading="lazy"><div class="cap">フローティングタンクで浮いてきた。身体熱い。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BN__gu2BEoF/" target="_blank" rel="noopener">
-      <img src="images/best2016-12.jpg" alt="サッポロ〜の顔" loading="lazy"><div class="cap">サッポロ〜の顔</div>
-    </a>
-    <a href="https://www.instagram.com/p/BNbeX96h86J/" target="_blank" rel="noopener">
-      <img src="images/best2016-02.jpg" alt="今日ステーキたべた。" loading="lazy"><div class="cap">今日ステーキたべた。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BM8xbllhTU4/" target="_blank" rel="noopener">
-      <img src="images/swap2016-1.jpg" alt="たまごの君、たまごかけごはんのたまごの君、た" loading="lazy"><div class="cap">たまごの君、たまごかけごはんのたまごの君、た</div>
-    </a>
-    <a href="https://www.instagram.com/p/BL6Plo1hS9m/" target="_blank" rel="noopener">
-      <img src="images/swap2016-3.jpg" alt="おめでとうおめでとう！" loading="lazy"><div class="cap">おめでとうおめでとう！</div>
-    </a>
-    <a href="https://www.instagram.com/p/BL6P-zhhXIy/" target="_blank" rel="noopener">
-      <img src="images/best2016-15.jpg" alt="「いらっしゃいませ」" loading="lazy"><div class="cap">「いらっしゃいませ」</div>
-    </a>
-    <a href="https://www.instagram.com/p/BOZRkxkAyKN/" target="_blank" rel="noopener">
-      <img src="images/swap2016-2.jpg" alt="カレーだ！初めて3種類のやつたべた！おいしか" loading="lazy"><div class="cap">カレーだ！初めて3種類のやつたべた！おいしか</div>
-    </a>
-    <a href="https://www.instagram.com/p/BLLxJ78hgVl/" target="_blank" rel="noopener">
-      <img src="images/swap2016-4.jpg" alt="海鮮丼の海鮮側が山盛りの海鮮丼を食べたい。う" loading="lazy"><div class="cap">海鮮丼の海鮮側が山盛りの海鮮丼を食べたい。う</div>
-    </a>
-    <a href="https://www.instagram.com/p/BJFoH5Ahl1X/" target="_blank" rel="noopener">
-      <img src="images/best2016-08.jpg" alt="またね。" loading="lazy"><div class="cap">またね。</div>
-    </a>
-    <a href="https://www.instagram.com/p/BJFckYdBL9M/" target="_blank" rel="noopener">
-      <img src="images/best2016-14.jpg" alt="カレーだ！！" loading="lazy"><div class="cap">カレーだ！！</div>
-    </a>
-  </div>
-
-  <h2>2015</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/3GcMaKMrdZ/" target="_blank" rel="noopener">
-      <img src="images/best2015-05.jpg" alt="というわけで冷麺食べに来た" loading="lazy"><div class="cap">というわけで冷麺食べに来た</div>
-    </a>
-    <a href="https://www.instagram.com/p/220MrZsrR7/" target="_blank" rel="noopener">
-      <img src="images/best2015-11.jpg" alt="マンションの植え込み眺めたら雨が粒粒になって" loading="lazy"><div class="cap">マンションの植え込み眺めたら雨が粒粒になって</div>
-    </a>
-    <a href="https://www.instagram.com/p/2yLkx3MrWx/" target="_blank" rel="noopener">
-      <img src="images/best2015-01.jpg" alt="結婚式" loading="lazy"><div class="cap">結婚式</div>
-    </a>
-    <a href="https://www.instagram.com/p/2i2wshMrZ8/" target="_blank" rel="noopener">
-      <img src="images/best2015-15.jpg" alt="朝、起きたら亀さんがにっこししとった。" loading="lazy"><div class="cap">朝、起きたら亀さんがにっこししとった。</div>
-    </a>
-    <a href="https://www.instagram.com/p/2Fn6tEsrVv/" target="_blank" rel="noopener">
-      <img src="images/best2015-14.jpg" alt="大都会岡山だ。暑い" loading="lazy"><div class="cap">大都会岡山だ。暑い</div>
-    </a>
-    <a href="https://www.instagram.com/p/174diqMrS-/" target="_blank" rel="noopener">
-      <img src="images/best2015-07.jpg" alt="海葬" loading="lazy"><div class="cap">海葬</div>
-    </a>
-    <a href="https://www.instagram.com/p/14_2Z3MrUF/" target="_blank" rel="noopener">
-      <img src="images/best2015-03.jpg" alt="青と白の世界に旅立った！" loading="lazy"><div class="cap">青と白の世界に旅立った！</div>
-    </a>
-    <a href="https://www.instagram.com/p/1VtV-BsrSp/" target="_blank" rel="noopener">
-      <img src="images/best2015-09.jpg" alt="今日のモデルさん" loading="lazy"><div class="cap">今日のモデルさん</div>
-    </a>
-    <a href="https://www.instagram.com/p/0meglAMrc2/" target="_blank" rel="noopener">
-      <img src="images/best2015-12.jpg" alt="流れるHassan" loading="lazy"><div class="cap">流れるHassan</div>
-    </a>
-    <a href="https://www.instagram.com/p/0PChB2MrZ_/" target="_blank" rel="noopener">
-      <img src="images/best2015-02.jpg" alt="念願の！ソフトクリームを食べた！プレミアムベ" loading="lazy"><div class="cap">念願の！ソフトクリームを食べた！プレミアムベ</div>
-    </a>
-  </div>
-
-  <h2>2014</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/vz-HR9srUX/" target="_blank" rel="noopener">
-      <img src="images/best2014-14.jpg" alt="CASIOの腕時計届いた" loading="lazy"><div class="cap">CASIOの腕時計届いた</div>
-    </a>
-    <a href="https://www.instagram.com/p/uXermcMrd_/" target="_blank" rel="noopener">
-      <img src="images/best2014-01.jpg" alt="スカイサイクルの怖いポイント、瀬戸内海が物凄" loading="lazy"><div class="cap">スカイサイクルの怖いポイント、瀬戸内海が物凄</div>
-    </a>
-    <a href="https://www.instagram.com/p/uXe10LsreJ/" target="_blank" rel="noopener">
-      <img src="images/best2014-02.jpg" alt="後を走ってたカポー" loading="lazy"><div class="cap">後を走ってたカポー</div>
-    </a>
-    <a href="https://www.instagram.com/p/uKmOnrMrep/" target="_blank" rel="noopener">
-      <img src="images/best2014-03.jpg" alt="鴨のロースト、バルサミコソース" loading="lazy"><div class="cap">鴨のロースト、バルサミコソース</div>
-    </a>
-    <a href="https://www.instagram.com/p/q8a7QHsrQN/" target="_blank" rel="noopener">
-      <img src="images/best2014-09.jpg" alt="この新しいおもちゃ、すばらしい" loading="lazy"><div class="cap">この新しいおもちゃ、すばらしい</div>
-    </a>
-    <a href="https://www.instagram.com/p/pibN-sMrRR/" target="_blank" rel="noopener">
-      <img src="images/best2014-16.jpg" alt="自転車に乗れるみたい" loading="lazy"><div class="cap">自転車に乗れるみたい</div>
-    </a>
-    <a href="https://www.instagram.com/p/np8ngOsrbo/" target="_blank" rel="noopener">
-      <img src="images/best2014-04.jpg" alt="今日の花嫁さん" loading="lazy"><div class="cap">今日の花嫁さん</div>
-    </a>
-    <a href="https://www.instagram.com/p/m2rRG8srQg/" target="_blank" rel="noopener">
-      <img src="images/best2014-15.jpg" alt="今日の宿。昭和。" loading="lazy"><div class="cap">今日の宿。昭和。</div>
-    </a>
-    <a href="https://www.instagram.com/p/mHnYZhMrdE/" target="_blank" rel="noopener">
-      <img src="images/best2014-10.jpg" alt="超こんにちは！" loading="lazy"><div class="cap">超こんにちは！</div>
-    </a>
-    <a href="https://www.instagram.com/p/lcHEdAMrVP/" target="_blank" rel="noopener">
-      <img src="images/best2014-06.jpg" alt="水の都" loading="lazy"><div class="cap">水の都</div>
-    </a>
-  </div>
-
-  <h2>2013</h2>
-  <div class="grid">
-    <a href="https://www.instagram.com/p/iGtNRQsrcE/" target="_blank" rel="noopener">
-      <img src="images/best2013-01.jpg" alt="gx7の何とかモードで撮ったやつ！" loading="lazy"><div class="cap">gx7の何とかモードで撮ったやつ！</div>
-    </a>
-    <a href="https://www.instagram.com/p/iGwDLwMrfN/" target="_blank" rel="noopener">
-      <img src="images/best2013-06.jpg" alt="新しいカメラ、レンズ同じやつなのに夜が超キレ" loading="lazy"><div class="cap">新しいカメラ、レンズ同じやつなのに夜が超キレ</div>
-    </a>
-    <a href="https://www.instagram.com/p/iGwQ0OMrfh/" target="_blank" rel="noopener">
-      <img src="images/best2013-07.jpg" alt="好きなタイプだ。" loading="lazy"><div class="cap">好きなタイプだ。</div>
-    </a>
-    <a href="https://www.instagram.com/p/hvL7vqsrbK/" target="_blank" rel="noopener">
-      <img src="images/best2013-15.jpg" alt="この辺を走りたい" loading="lazy"><div class="cap">この辺を走りたい</div>
-    </a>
-    <a href="https://www.instagram.com/p/dKKBqQMrSo/" target="_blank" rel="noopener">
-      <img src="images/best2013-05.jpg" alt="奈義町現代美術館の龍安寺の少女" loading="lazy"><div class="cap">奈義町現代美術館の龍安寺の少女</div>
-    </a>
-    <a href="https://www.instagram.com/p/dJYR4cMrWu/" target="_blank" rel="noopener">
-      <img src="images/best2013-13.jpg" alt="龍安寺輪切り" loading="lazy"><div class="cap">龍安寺輪切り</div>
-    </a>
-    <a href="https://www.instagram.com/p/bXI99ssrbN/" target="_blank" rel="noopener">
-      <img src="images/best2013-09.jpg" alt="由緒正しい喫茶店珈琲" loading="lazy"><div class="cap">由緒正しい喫茶店珈琲</div>
-    </a>
-    <a href="https://www.instagram.com/p/a1LIcysrUJ/" target="_blank" rel="noopener">
-      <img src="images/best2013-02.jpg" alt="眠らない街岡山、大都会岡山" loading="lazy"><div class="cap">眠らない街岡山、大都会岡山</div>
-    </a>
-    <a href="https://www.instagram.com/p/abhKRusrTV/" target="_blank" rel="noopener">
-      <img src="images/best2013-11.jpg" alt="夜明けだ" loading="lazy"><div class="cap">夜明けだ</div>
-    </a>
-    <a href="https://www.instagram.com/p/ZC-9hksrX3/" target="_blank" rel="noopener">
-      <img src="images/best2013-08.jpg" alt="橋の柱キレイ" loading="lazy"><div class="cap">橋の柱キレイ</div>
-    </a>
-  </div>
-
-  <h2>LINKS</h2>
-  <div class="links">
-    <!-- TODO: 各アカウントのURLに差し替え -->
-    <a href="https://www.instagram.com/marukido" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://x.com/marukido" target="_blank" rel="noopener">X</a>
-    <a href="https://marukido.tumblr.com/" target="_blank" rel="noopener">Tumblr</a>
-  </div>
-
-  <footer>© 2026 marukido</footer>
+<header>
+<h1>marukido</h1>
+<p class="profile">油断している</p>
+<nav>
+<a href="https://www.instagram.com/marukido/" target="_blank" rel="noopener">Instagram</a>
+<a href="https://x.com/marukido" target="_blank" rel="noopener">X</a>
+<a href="https://marukido.tumblr.com/" target="_blank" rel="noopener">Tumblr</a>
+</nav>
+</header>
+<main>
+<section>
+<h2>最近の写真</h2>
+<div class="carousel-wrap">
+<button class="nav-btn" id="prevBtn" aria-label="前へ">&#8249;</button>
+<div class="carousel" id="carousel">
+<figure class="slide"><a href="https://www.instagram.com/p/DhT83bqo9QY/" target="_blank" rel="noopener"><img src="images/recent/DhT83bqo9QY.jpg" alt="かえりみち"></a><figcaption><span class="cap">かえりみち</span><span class="date">2026.12.23</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DhGEOCCyhgG/" target="_blank" rel="noopener"><img src="images/recent/DhGEOCCyhgG.jpg" alt="夜のひたっちくん！"></a><figcaption><span class="cap">夜のひたっちくん！</span><span class="date">2026.12.18</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DfZpzlNSyuR/" target="_blank" rel="noopener"><img src="images/recent/DfZpzlNSyuR.jpg" alt="9年経過した。"></a><figcaption><span class="cap">9年経過した。</span><span class="date">2026.11.06</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/De3OLgzkkIS/" target="_blank" rel="noopener"><img src="images/recent/De3OLgzkkIS.jpg" alt="【日記】2026/10/24"></a><figcaption><span class="cap">【日記】2026/10/24</span><span class="date">2026.10.23</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DezKG1VSj2C/" target="_blank" rel="noopener"><img src="images/recent/DezKG1VSj2C.jpg" alt="すごい、サイバーパンキッシュな何某ぽいやつ撮れた！"></a><figcaption><span class="cap">すごい、サイバーパンキッシュな何某ぽいやつ撮れた！</span><span class="date">2026.10.22</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DdJgwEeibzP/" target="_blank" rel="noopener"><img src="images/recent/DdJgwEeibzP.jpg" alt="RoostというPostpet的？な伝書鳩アプリで描いたやつ"></a><figcaption><span class="cap">RoostというPostpet的？な伝書鳩アプリで描いたやつ</span><span class="date">2026.09.11</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DdIwOdgkQMV/" target="_blank" rel="noopener"><img src="images/recent/DdIwOdgkQMV.jpg" alt="トルコ🇹🇷珈琲、おいしかった。"></a><figcaption><span class="cap">トルコ🇹🇷珈琲、おいしかった。</span><span class="date">2026.09.10</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DXGdrU-Ebri/" target="_blank" rel="noopener"><img src="images/recent/DXGdrU-Ebri.jpg" alt="札幌行ったらたくさん雪が降った。"></a><figcaption><span class="cap">札幌行ったらたくさん雪が降った。</span><span class="date">2026.04.13</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DW3Ub5pkZ4D/" target="_blank" rel="noopener"><img src="images/recent/DW3Ub5pkZ4D.jpg" alt="健康的な食事です。見習わねば。"></a><figcaption><span class="cap">健康的な食事です。見習わねば。</span><span class="date">2026.04.08</span></figcaption></figure>
+<figure class="slide"><a href="https://www.instagram.com/p/DTpryRcEiXl/" target="_blank" rel="noopener"><img src="images/recent/DTpryRcEiXl.jpg" alt="1. fixing the locks"></a><figcaption><span class="cap">1. fixing the locks</span><span class="date">2026.01.18</span></figcaption></figure>
 </div>
+<button class="nav-btn" id="nextBtn" aria-label="次へ">&#8250;</button>
+<div class="dots"><button class="dot" aria-label="1枚目"></button><button class="dot" aria-label="2枚目"></button><button class="dot" aria-label="3枚目"></button><button class="dot" aria-label="4枚目"></button><button class="dot" aria-label="5枚目"></button><button class="dot" aria-label="6枚目"></button><button class="dot" aria-label="7枚目"></button><button class="dot" aria-label="8枚目"></button><button class="dot" aria-label="9枚目"></button><button class="dot" aria-label="10枚目"></button></div>
+</div>
+</section>
+<section>
+<h2>お気に入り<span class="count">296枚</span></h2>
+<div class="chips"><button class="chip active" data-filter="">すべて <span class="n">296</span></button>
+<button class="chip" data-filter="夜の街">夜の街 <span class="n">9</span></button>
+<button class="chip" data-filter="雨と雪">雨と雪 <span class="n">9</span></button>
+<button class="chip" data-filter="どうぶつ">どうぶつ <span class="n">10</span></button>
+<button class="chip" data-filter="インフラ・構造">インフラ・構造 <span class="n">8</span></button>
+<button class="chip" data-filter="水辺">水辺 <span class="n">10</span></button>
+<button class="chip" data-filter="乗り物と移動">乗り物と移動 <span class="n">6</span></button>
+<button class="chip" data-filter="食と酒と珈琲">食と酒と珈琲 <span class="n">9</span></button>
+<button class="chip" data-filter="カメラと撮ること">カメラと撮ること <span class="n">7</span></button>
+<button class="chip" data-filter="わたし">わたし <span class="n">6</span></button>
+<button class="chip" data-filter="通勤路・帰り道">通勤路・帰り道 <span class="n">9</span></button>
+<button class="chip" data-filter="旅">旅 <span class="n">8</span></button></div>
+<div class="grid">
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/De3OLgzkkIS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】2026/10/24" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 0%"></div></a><div class="meta"><p class="label">【日記】2026/10/24</p><p class="sub"><span class="date">2026.10.23</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DezKG1VSj2C/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="すごい、サイバーパンキッシュな何某ぽいやつ撮れた！" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 0%"></div></a><div class="meta"><p class="label">すごい、サイバーパンキッシュな何某ぽいやつ撮れた！</p><p class="sub"><span class="date">2026.10.22</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DdJgwEeibzP/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="RoostというPostpet的？な伝書鳩アプリで描いたやつ" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 0%"></div></a><div class="meta"><p class="label">RoostというPostpet的？な伝書鳩アプリで描いたやつ</p><p class="sub"><span class="date">2026.09.11</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DdIwOdgkQMV/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="トルコ🇹🇷珈琲、おいしかった。" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 0%"></div></a><div class="meta"><p class="label">トルコ🇹🇷珈琲、おいしかった。</p><p class="sub"><span class="date">2026.09.10</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/DXGdrU-Ebri/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="札幌行ったらたくさん雪が降った。" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 0%"></div></a><div class="meta"><p class="label">札幌行ったらたくさん雪が降った。</p><p class="sub"><span class="date">2026.04.13</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DW3Ub5pkZ4D/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="健康的な食事です。見習わねば。" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 0%"></div></a><div class="meta"><p class="label">健康的な食事です。見習わねば。</p><p class="sub"><span class="date">2026.04.08</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DTpryRcEiXl/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="1. fixing the locks" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 11.1111%"></div></a><div class="meta"><p class="label">1. fixing the locks</p><p class="sub"><span class="date">2026.01.18</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DQb6n0nktNn/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="シリーズ" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 11.1111%"></div></a><div class="meta"><p class="label">シリーズ</p><p class="sub"><span class="date">2025.10.30</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DQRUwJdku4M/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="姫路セントラルパーク初めて訪れた。" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 11.1111%"></div></a><div class="meta"><p class="label">姫路セントラルパーク初めて訪れた。</p><p class="sub"><span class="date">2025.10.26</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DJ_CqkMSat2/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="先日のタプタニコフ•チャレンジ" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 11.1111%"></div></a><div class="meta"><p class="label">先日のタプタニコフ•チャレンジ</p><p class="sub"><span class="date">2025.05.22</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DHBAIo5SiFq/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2025/03/10" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 11.1111%"></div></a><div class="meta"><p class="label">2025/03/10</p><p class="sub"><span class="date">2025.03.10</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DGQUUyESIhd/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おもちさん" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 11.1111%"></div></a><div class="meta"><p class="label">おもちさん</p><p class="sub"><span class="date">2025.02.19</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DGQVX1my_Zi/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="寒いのはいやじゃけど、あしたになったら真っ白になるかもと思うたらわくわくするね。" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 22.2222%"></div></a><div class="meta"><p class="label">寒いのはいやじゃけど、あしたになったら真っ白になるかもと思うたらわくわくするね。</p><p class="sub"><span class="date">2025.02.19</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DGQWKr5yBPq/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="いつもの帰り道も少し、大きめの白い粒粒が落ちてくるのを眺め眺めながらだとうん、す" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 22.2222%"></div></a><div class="meta"><p class="label">いつもの帰り道も少し、大きめの白い粒粒が落ちてくるのを眺め眺めながらだとうん、す</p><p class="sub"><span class="date">2025.02.19</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DFSmjQnyMu4/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ヨパライテ酔い衆で帰り道" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 22.2222%"></div></a><div class="meta"><p class="label">ヨパライテ酔い衆で帰り道</p><p class="sub"><span class="date">2025.01.26</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DFSmEAxyyzl/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="菱形のおうち" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 22.2222%"></div></a><div class="meta"><p class="label">菱形のおうち</p><p class="sub"><span class="date">2025.01.26</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/DFRhcDMy5FU/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ヨパライテの帰り道。" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 22.2222%"></div></a><div class="meta"><p class="label">ヨパライテの帰り道。</p><p class="sub"><span class="date">2025.01.25</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DFK8mC5yMrD/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="新宿" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 22.2222%"></div></a><div class="meta"><p class="label">新宿</p><p class="sub"><span class="date">2025.01.23</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DFK5mIxylei/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="TOKYO" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 33.3333%"></div></a><div class="meta"><p class="label">TOKYO</p><p class="sub"><span class="date">2025.01.23</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/DFK9pVsyjpi/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="エレベーター待つのが嫌で、東京タワー🗼のメインデッキから階段600段降りた。" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 33.3333%"></div></a><div class="meta"><p class="label">エレベーター待つのが嫌で、東京タワー🗼のメインデッキから階段600段降りた。</p><p class="sub"><span class="date">2025.01.23</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DFK879Xy3ug/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="サヨナラTOKYO" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 33.3333%"></div></a><div class="meta"><p class="label">サヨナラTOKYO</p><p class="sub"><span class="date">2025.01.23</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEe3ohly85k/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="かえりみち。" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 33.3333%"></div></a><div class="meta"><p class="label">かえりみち。</p><p class="sub"><span class="date">2025.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEe5tOIyY7q/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="KARAKÖY" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 33.3333%"></div></a><div class="meta"><p class="label">KARAKÖY</p><p class="sub"><span class="date">2025.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEe_YcaSK47/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="イスタンブル地下宮殿" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 33.3333%"></div></a><div class="meta"><p class="label">イスタンブル地下宮殿</p><p class="sub"><span class="date">2025.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEe3TlVyaO8/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="みんなのおきちゃん" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 44.4444%"></div></a><div class="meta"><p class="label">みんなのおきちゃん</p><p class="sub"><span class="date">2025.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEe4SjRSbSa/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="イスタンブルブルー" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 44.4444%"></div></a><div class="meta"><p class="label">イスタンブルブルー</p><p class="sub"><span class="date">2025.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEe3IlfSmWS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ヨパライて。" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 44.4444%"></div></a><div class="meta"><p class="label">ヨパライて。</p><p class="sub"><span class="date">2025.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEZgLLrSnlE/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="あけましてお茶" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 44.4444%"></div></a><div class="meta"><p class="label">あけましてお茶</p><p class="sub"><span class="date">2025.01.04</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEZfxgQycAJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ヨパライて、の帰り道。" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 44.4444%"></div></a><div class="meta"><p class="label">ヨパライて、の帰り道。</p><p class="sub"><span class="date">2025.01.04</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DEPxE9RSO-c/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="良いお年をを。" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 44.4444%"></div></a><div class="meta"><p class="label">良いお年をを。</p><p class="sub"><span class="date">2024.12.31</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DCOH2TSyI9g/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ヨパライの記録" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 55.5556%"></div></a><div class="meta"><p class="label">ヨパライの記録</p><p class="sub"><span class="date">2024.11.10</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/DCOLw_RSsvJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="かえりみちにひだやが点灯しているとあんしんする。" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 55.5556%"></div></a><div class="meta"><p class="label">かえりみちにひだやが点灯しているとあんしんする。</p><p class="sub"><span class="date">2024.11.10</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DCEoTD6SY11/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="母上が亡くなる日の朝。美しかったね。" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 55.5556%"></div></a><div class="meta"><p class="label">母上が亡くなる日の朝。美しかったね。</p><p class="sub"><span class="date">2024.11.07</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/DB0-73jy4HR/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="大都会岡山" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 55.5556%"></div></a><div class="meta"><p class="label">大都会岡山</p><p class="sub"><span class="date">2024.11.01</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/DBi0zxSSKQV/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おもち氏は正義" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 55.5556%"></div></a><div class="meta"><p class="label">おもち氏は正義</p><p class="sub"><span class="date">2024.10.25</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/DBi0Og6yag_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="River" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 55.5556%"></div></a><div class="meta"><p class="label">River</p><p class="sub"><span class="date">2024.10.25</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags="わたし"><a href="https://www.instagram.com/p/C7bLoIvyVNm/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="わたしの太陽" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 66.6667%"></div></a><div class="meta"><p class="label">わたしの太陽</p><p class="sub"><span class="date">2024.05.26</span><span class="tag">わたし</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/C5PzoJBSYSi/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2024.3.16 岡山→KIX→上海" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 66.6667%"></div></a><div class="meta"><p class="label">2024.3.16 岡山→KIX→上海</p><p class="sub"><span class="date">2024.04.01</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/C5OKwePSoYX/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="明石大橋を眺めながらいくのだよ、上海に。" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 66.6667%"></div></a><div class="meta"><p class="label">明石大橋を眺めながらいくのだよ、上海に。</p><p class="sub"><span class="date">2024.04.01</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/C5OQEXDykrW/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="イスタンブールで待っててくれた。" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 66.6667%"></div></a><div class="meta"><p class="label">イスタンブールで待っててくれた。</p><p class="sub"><span class="date">2024.04.01</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/C5OQxrjyCB2/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="最初からでっかいいぬがたくさんおる。" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 66.6667%"></div></a><div class="meta"><p class="label">最初からでっかいいぬがたくさんおる。</p><p class="sub"><span class="date">2024.04.01</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/C5ORJBJyjBF/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="イスタンブールに着陸するとき、懐かしかった。" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 66.6667%"></div></a><div class="meta"><p class="label">イスタンブールに着陸するとき、懐かしかった。</p><p class="sub"><span class="date">2024.04.01</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/C37Z4fhyUm1/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="Shin-Yamaguchi" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 77.7778%"></div></a><div class="meta"><p class="label">Shin-Yamaguchi</p><p class="sub"><span class="date">2024.02.29</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/C30N6jKS18F/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="みさきちゃん、またね！" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 77.7778%"></div></a><div class="meta"><p class="label">みさきちゃん、またね！</p><p class="sub"><span class="date">2024.02.26</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/C3W4HPRPSOa/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="NİİGATA へ行く日" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 77.7778%"></div></a><div class="meta"><p class="label">NİİGATA へ行く日</p><p class="sub"><span class="date">2024.02.14</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/C3VWuO3vQvN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="あおちゃんのビゾフレックスすげえ！！！" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 77.7778%"></div></a><div class="meta"><p class="label">あおちゃんのビゾフレックスすげえ！！！</p><p class="sub"><span class="date">2024.02.14</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/C0tusCrygv-/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="夜の大都会岡山、雨降りの日はなんだかずるいね。" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 77.7778%"></div></a><div class="meta"><p class="label">夜の大都会岡山、雨降りの日はなんだかずるいね。</p><p class="sub"><span class="date">2023.12.11</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Czf6eFsSviJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="天才あさごはん！（無印が天才）" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 77.7778%"></div></a><div class="meta"><p class="label">天才あさごはん！（無印が天才）</p><p class="sub"><span class="date">2023.11.11</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CyD-9pvScVI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="奈義町現代美術館、久しぶりに訪れた。" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 88.8889%"></div></a><div class="meta"><p class="label">奈義町現代美術館、久しぶりに訪れた。</p><p class="sub"><span class="date">2023.10.06</span></p></div></article>
+<article class="card" data-tags="乗り物と移動"><a href="https://www.instagram.com/p/CxqB1OKS3GL/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="疲れ果てて辿り着いたキョウト駅、ヒトリだけわたしに気がついている。" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 88.8889%"></div></a><div class="meta"><p class="label">疲れ果てて辿り着いたキョウト駅、ヒトリだけわたしに気がついている。</p><p class="sub"><span class="date">2023.09.26</span><span class="tag">乗り物と移動</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CwWxq_QSTrs/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ビオラ発表会のときにいただいたお花をアレ、夜な夜な押し花してみている。" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 88.8889%"></div></a><div class="meta"><p class="label">ビオラ発表会のときにいただいたお花をアレ、夜な夜な押し花してみている。</p><p class="sub"><span class="date">2023.08.24</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Cv7dUrHSQP7/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="よいきぶんでかえりみち。" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 88.8889%"></div></a><div class="meta"><p class="label">よいきぶんでかえりみち。</p><p class="sub"><span class="date">2023.08.14</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Cu_3EpzS-h0/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="アレ、ハレのヒ" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 88.8889%"></div></a><div class="meta"><p class="label">アレ、ハレのヒ</p><p class="sub"><span class="date">2023.07.22</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/CugegsYSEen/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="キヤッスルに行ったら「すっぽんの赤ちゃん入れたんよ〜」て言われたので亀𓆉席に座っ" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 88.8889%"></div></a><div class="meta"><p class="label">キヤッスルに行ったら「すっぽんの赤ちゃん入れたんよ〜」て言われたので亀𓆉席に座っ</p><p class="sub"><span class="date">2023.07.09</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CqZ9f3uuFPF/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2023-03-30" style="background-image:url(images/fav-sprite-1.jpg);background-position:0% 100%"></div></a><div class="meta"><p class="sub"><span class="date">2023.03.30</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CprhZBkP2gF/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="GORUCK A Ryugo 氏" style="background-image:url(images/fav-sprite-1.jpg);background-position:20% 100%"></div></a><div class="meta"><p class="label">GORUCK A Ryugo 氏</p><p class="sub"><span class="date">2023.03.11</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CpbvesWPw1q/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="珈琲淹れてくれてる間にワインワイン👍" style="background-image:url(images/fav-sprite-1.jpg);background-position:40% 100%"></div></a><div class="meta"><p class="label">珈琲淹れてくれてる間にワインワイン👍</p><p class="sub"><span class="date">2023.03.05</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CpWIX7USOnk/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="南東のへり" style="background-image:url(images/fav-sprite-1.jpg);background-position:60% 100%"></div></a><div class="meta"><p class="label">南東のへり</p><p class="sub"><span class="date">2023.03.03</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CpWFpYHyi-t/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="だだだだっだだだだっだーだーの聖地" style="background-image:url(images/fav-sprite-1.jpg);background-position:80% 100%"></div></a><div class="meta"><p class="label">だだだだっだだだだっだーだーの聖地</p><p class="sub"><span class="date">2023.03.03</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CpVKbapPDrE/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="みおくった漁港" style="background-image:url(images/fav-sprite-1.jpg);background-position:100% 100%"></div></a><div class="meta"><p class="label">みおくった漁港</p><p class="sub"><span class="date">2023.03.03</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CovW4F6yagH/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="このフタリは白黒が似合う" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 0%"></div></a><div class="meta"><p class="label">このフタリは白黒が似合う</p><p class="sub"><span class="date">2023.02.16</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CndfJOqvIB7/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="先日行ったbibにいさんのbib屋さん、大層おいしかった。" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 0%"></div></a><div class="meta"><p class="label">先日行ったbibにいさんのbib屋さん、大層おいしかった。</p><p class="sub"><span class="date">2023.01.15</span></p></div></article>
+<article class="card" data-tags="乗り物と移動"><a href="https://www.instagram.com/p/CnRo5hGP8FI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="青森に飛ぶ飛行機" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 0%"></div></a><div class="meta"><p class="label">青森に飛ぶ飛行機</p><p class="sub"><span class="date">2023.01.11</span><span class="tag">乗り物と移動</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CnRnDt9vHPG/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="Sılanın Dedesi" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 0%"></div></a><div class="meta"><p class="label">Sılanın Dedesi</p><p class="sub"><span class="date">2023.01.11</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CnFCXYRvpB6/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="Sılanın dedesi" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 0%"></div></a><div class="meta"><p class="label">Sılanın dedesi</p><p class="sub"><span class="date">2023.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CnFGdgavTvQ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2023-01-06" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 0%"></div></a><div class="meta"><p class="sub"><span class="date">2023.01.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CjA53IRv8Ho/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="「真夏の夜の夢」20周年" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 11.1111%"></div></a><div class="meta"><p class="label">「真夏の夜の夢」20周年</p><p class="sub"><span class="date">2022.09.27</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CiICvmyLd83/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="一時抹消登録したまま3年間放置していたフィガロ号と本当にサヨナラした。NASが欲" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 11.1111%"></div></a><div class="meta"><p class="label">一時抹消登録したまま3年間放置していたフィガロ号と本当にサヨナラした。NASが欲</p><p class="sub"><span class="date">2022.09.05</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/ChgYWHaPCUh/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="運転しててなんか右目の端がチラチラするなあとサイドミラー見たら、ミラーにカエルが" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 11.1111%"></div></a><div class="meta"><p class="label">運転しててなんか右目の端がチラチラするなあとサイドミラー見たら、ミラーにカエルが</p><p class="sub"><span class="date">2022.08.20</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/CheHgRCrjuT/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="突然の雨降りに遭遇したとき。太陽の光が雨粒に反射してめちゃくちゃキレイだった。" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 11.1111%"></div></a><div class="meta"><p class="label">突然の雨降りに遭遇したとき。太陽の光が雨粒に反射してめちゃくちゃキレイだった。</p><p class="sub"><span class="date">2022.08.19</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CheKFWlrYFI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="福の神のところがホントは本拠地だ。" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 11.1111%"></div></a><div class="meta"><p class="label">福の神のところがホントは本拠地だ。</p><p class="sub"><span class="date">2022.08.19</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/ChOm6hULZyn/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ウミノヒ" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 11.1111%"></div></a><div class="meta"><p class="label">ウミノヒ</p><p class="sub"><span class="date">2022.08.13</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Cgg8EnGvPVm/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="いっせいさんところに表敬訪問、名刺に入れてもらう絵を持ってった。" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 22.2222%"></div></a><div class="meta"><p class="label">いっせいさんところに表敬訪問、名刺に入れてもらう絵を持ってった。</p><p class="sub"><span class="date">2022.07.27</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CgW8KBRv8mJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="酔い衆が見る景色は良い（記憶にないけど）" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 22.2222%"></div></a><div class="meta"><p class="label">酔い衆が見る景色は良い（記憶にないけど）</p><p class="sub"><span class="date">2022.07.23</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Cff67RZrS9A/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="伯母上とランチの約束" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 22.2222%"></div></a><div class="meta"><p class="label">伯母上とランチの約束</p><p class="sub"><span class="date">2022.07.01</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CelEK44P0Cl/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="通勤時の休憩ポインツ。こないだ休憩してたら少年たちが虫取りか何かで楽しそうにして" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 22.2222%"></div></a><div class="meta"><p class="label">通勤時の休憩ポインツ。こないだ休憩してたら少年たちが虫取りか何かで楽しそうにして</p><p class="sub"><span class="date">2022.06.09</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CdyHfTBP-ZE/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ほぼ一年前のすらちゃん、一年前もだけど今は更におねえさん度がアップしてるね。" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 22.2222%"></div></a><div class="meta"><p class="label">ほぼ一年前のすらちゃん、一年前もだけど今は更におねえさん度がアップしてるね。</p><p class="sub"><span class="date">2022.05.20</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CduZkohPwHu/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="イマイチャンがくれたボンベイのグラスかわいい。" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 22.2222%"></div></a><div class="meta"><p class="label">イマイチャンがくれたボンベイのグラスかわいい。</p><p class="sub"><span class="date">2022.05.18</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CcuDNhlPrPC/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="自撮りしようと奮闘している様子" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 33.3333%"></div></a><div class="meta"><p class="label">自撮りしようと奮闘している様子</p><p class="sub"><span class="date">2022.04.23</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Cbux49zvadh/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おもち氏と散歩デーで夜な夜なぽくぽく歩いていたら桜がわーっと咲いていた。" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 33.3333%"></div></a><div class="meta"><p class="label">おもち氏と散歩デーで夜な夜なぽくぽく歩いていたら桜がわーっと咲いていた。</p><p class="sub"><span class="date">2022.03.30</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CaSBKcHPju8/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="暇なので流して撮りながら「この交差点の地下鉄入り口のどれかにはエスカレーターかエ" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 33.3333%"></div></a><div class="meta"><p class="label">暇なので流して撮りながら「この交差点の地下鉄入り口のどれかにはエスカレーターかエ</p><p class="sub"><span class="date">2022.02.22</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CaR3MoSFj_B/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="16:50羽田発岡山行きのJALJALに乗ったら富士山の北側なんかな、めっちゃ近" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 33.3333%"></div></a><div class="meta"><p class="label">16:50羽田発岡山行きのJALJALに乗ったら富士山の北側なんかな、めっちゃ近</p><p class="sub"><span class="date">2022.02.22</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/CaN4R3CBsOo/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="毎日カレー食べに行ってきた。おきゃくさまたちもたいそう楽しいヒトビトだった。" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 33.3333%"></div></a><div class="meta"><p class="label">毎日カレー食べに行ってきた。おきゃくさまたちもたいそう楽しいヒトビトだった。</p><p class="sub"><span class="date">2022.02.20</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/CaN9bTWBM5C/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="例のところで超贅沢なモニングしてきた。これで思い残すことは無い、と言いたいところ" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 33.3333%"></div></a><div class="meta"><p class="label">例のところで超贅沢なモニングしてきた。これで思い残すことは無い、と言いたいところ</p><p class="sub"><span class="date">2022.02.20</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CZlauTplpgo/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="大文字山" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 44.4444%"></div></a><div class="meta"><p class="label">大文字山</p><p class="sub"><span class="date">2022.02.04</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CZOAyTzFW02/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ここのおうちはいつも趣がある。" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 44.4444%"></div></a><div class="meta"><p class="label">ここのおうちはいつも趣がある。</p><p class="sub"><span class="date">2022.01.26</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CZBxCzEFrDj/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="茶葉とこの透明なポットの色がとてもよく合っている。" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 44.4444%"></div></a><div class="meta"><p class="label">茶葉とこの透明なポットの色がとてもよく合っている。</p><p class="sub"><span class="date">2022.01.22</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CYbzzs4P6oN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="大晦日の夜、大層楽しい年越しでした。" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 44.4444%"></div></a><div class="meta"><p class="label">大晦日の夜、大層楽しい年越しでした。</p><p class="sub"><span class="date">2022.01.07</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CXYMKwRljN4/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="秋芳鍾乳洞に行ったやつ。" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 44.4444%"></div></a><div class="meta"><p class="label">秋芳鍾乳洞に行ったやつ。</p><p class="sub"><span class="date">2021.12.12</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CWnW7TUPuVU/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="茶色いピクミン" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 44.4444%"></div></a><div class="meta"><p class="label">茶色いピクミン</p><p class="sub"><span class="date">2021.11.23</span></p></div></article>
+<article class="card" data-tags="乗り物と移動"><a href="https://www.instagram.com/p/CWnnS9TPTbS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="旧船木鉄道 大棚トンネル" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 55.5556%"></div></a><div class="meta"><p class="label">旧船木鉄道 大棚トンネル</p><p class="sub"><span class="date">2021.11.23</span><span class="tag">乗り物と移動</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CUVHqJthQLt/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="よっちゃんが撮ってくれたお写真、とても好き。" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 55.5556%"></div></a><div class="meta"><p class="label">よっちゃんが撮ってくれたお写真、とても好き。</p><p class="sub"><span class="date">2021.09.27</span></p></div></article>
+<article class="card" data-tags="わたし"><a href="https://www.instagram.com/p/CUCq_kWF1m2/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="わたしの逞しい手首だと少々キツイけど……般若心経バングル、めちゃくちゃイイ。" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 55.5556%"></div></a><div class="meta"><p class="label">わたしの逞しい手首だと少々キツイけど……般若心経バングル、めちゃくちゃイイ。</p><p class="sub"><span class="date">2021.09.20</span><span class="tag">わたし</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CT93x5QhXxd/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】2021/09/18" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 55.5556%"></div></a><div class="meta"><p class="label">【日記】2021/09/18</p><p class="sub"><span class="date">2021.09.18</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/CTJk7nHldx6/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="瀬戸大橋の下側から眺める作戦。" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 55.5556%"></div></a><div class="meta"><p class="label">瀬戸大橋の下側から眺める作戦。</p><p class="sub"><span class="date">2021.08.29</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/CTJZmffF8ii/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ポッドキャスト聴きながら散歩する作戦でポクポク歩いてたら用水路の水がマーブリング" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 55.5556%"></div></a><div class="meta"><p class="label">ポッドキャスト聴きながら散歩する作戦でポクポク歩いてたら用水路の水がマーブリング</p><p class="sub"><span class="date">2021.08.28</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/CSMficWl8Uh/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="通勤路、足守川、帰り道" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 66.6667%"></div></a><div class="meta"><p class="label">通勤路、足守川、帰り道</p><p class="sub"><span class="date">2021.08.05</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/CRnLdiHFsMw/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="弟を家まで送り届けて帰り道、なんて優しいアネチャンだ、と思いながら夜の大都会岡山" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 66.6667%"></div></a><div class="meta"><p class="label">弟を家まで送り届けて帰り道、なんて優しいアネチャンだ、と思いながら夜の大都会岡山</p><p class="sub"><span class="date">2021.07.21</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CQYj02OlhoI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】2021/06/21" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 66.6667%"></div></a><div class="meta"><p class="label">【日記】2021/06/21</p><p class="sub"><span class="date">2021.06.21</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CQOFejglrgR/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="大都会岡山" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 66.6667%"></div></a><div class="meta"><p class="label">大都会岡山</p><p class="sub"><span class="date">2021.06.17</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CP9PkuClgMO/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="だいぶ傷やら凹みやら" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 66.6667%"></div></a><div class="meta"><p class="label">だいぶ傷やら凹みやら</p><p class="sub"><span class="date">2021.06.10</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CPicb-gld75/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="じろちゃん" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 66.6667%"></div></a><div class="meta"><p class="label">じろちゃん</p><p class="sub"><span class="date">2021.05.31</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CPeYLKZlGG_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="朝の用水路は反射が良い" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 77.7778%"></div></a><div class="meta"><p class="label">朝の用水路は反射が良い</p><p class="sub"><span class="date">2021.05.29</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CPUGeRqF7ng/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="先にお手本を見せてくれているセンパイと、隣のこれからやるぜやったるぜという空気を" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 77.7778%"></div></a><div class="meta"><p class="label">先にお手本を見せてくれているセンパイと、隣のこれからやるぜやったるぜという空気を</p><p class="sub"><span class="date">2021.05.25</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/CN90hNaFB0C/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="高架橋脚ファンクラブ会員と名乗るのはちょとライトな感覚だけどでも「うおーかっこい" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 77.7778%"></div></a><div class="meta"><p class="label">高架橋脚ファンクラブ会員と名乗るのはちょとライトな感覚だけどでも「うおーかっこい</p><p class="sub"><span class="date">2021.04.22</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CNmv3YTleZz/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="久しぶりに東中山下公園に滞在した日" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 77.7778%"></div></a><div class="meta"><p class="label">久しぶりに東中山下公園に滞在した日</p><p class="sub"><span class="date">2021.04.13</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CNXldARljry/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="世の中が朝になってく様を眺めながらお散歩した。" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 77.7778%"></div></a><div class="meta"><p class="label">世の中が朝になってく様を眺めながらお散歩した。</p><p class="sub"><span class="date">2021.04.07</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/CNWmKwFlwyQ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="寝てるようで寝てないおもち氏" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 77.7778%"></div></a><div class="meta"><p class="label">寝てるようで寝てないおもち氏</p><p class="sub"><span class="date">2021.04.06</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CNWlJ5pFq2r/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="揃わないNEKURA" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 88.8889%"></div></a><div class="meta"><p class="label">揃わないNEKURA</p><p class="sub"><span class="date">2021.04.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CMZcFVEFyL_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="金剛力士像、すごい具体的すごい迫力" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 88.8889%"></div></a><div class="meta"><p class="label">金剛力士像、すごい具体的すごい迫力</p><p class="sub"><span class="date">2021.03.14</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CMWv5QMFI9W/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="↑↑↓↓←→←→BA" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 88.8889%"></div></a><div class="meta"><p class="label">↑↑↓↓←→←→BA</p><p class="sub"><span class="date">2021.03.13</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/CMFAw0LF09A/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="雨降りの大都会岡山、撮った記憶が無い写真。" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 88.8889%"></div></a><div class="meta"><p class="label">雨降りの大都会岡山、撮った記憶が無い写真。</p><p class="sub"><span class="date">2021.03.06</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CL4FkdxFPni/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ご一緒ご一緒ジャングルジムジム" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 88.8889%"></div></a><div class="meta"><p class="label">ご一緒ご一緒ジャングルジムジム</p><p class="sub"><span class="date">2021.03.01</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CKul4weFwq9/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="単色かと思っていた干涸びた土の色はよく見ると茶色だったり赤だったり青が入っていた" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 88.8889%"></div></a><div class="meta"><p class="label">単色かと思っていた干涸びた土の色はよく見ると茶色だったり赤だったり青が入っていた</p><p class="sub"><span class="date">2021.01.31</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CKnem25lWjp/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="キャッスルでハッスルランチVol.02" style="background-image:url(images/fav-sprite-2.jpg);background-position:0% 100%"></div></a><div class="meta"><p class="label">キャッスルでハッスルランチVol.02</p><p class="sub"><span class="date">2021.01.28</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/CKLxOfGlC-1/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="「手持ちで夜景を撮る」モードで撮ったやつ。瀬戸大橋も星もきれいだった。" style="background-image:url(images/fav-sprite-2.jpg);background-position:20% 100%"></div></a><div class="meta"><p class="label">「手持ちで夜景を撮る」モードで撮ったやつ。瀬戸大橋も星もきれいだった。</p><p class="sub"><span class="date">2021.01.18</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CKL4F0dFAN-/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ライカ大佐で比較的写っているやつ。ポール？の上に置いて撮った。どっちにしてもブレ" style="background-image:url(images/fav-sprite-2.jpg);background-position:40% 100%"></div></a><div class="meta"><p class="label">ライカ大佐で比較的写っているやつ。ポール？の上に置いて撮った。どっちにしてもブレ</p><p class="sub"><span class="date">2021.01.18</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CJqj1GllNnM/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="朝のサクサク散策は良いな" style="background-image:url(images/fav-sprite-2.jpg);background-position:60% 100%"></div></a><div class="meta"><p class="label">朝のサクサク散策は良いな</p><p class="sub"><span class="date">2021.01.05</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CJqjhSOFGFY/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="岡山城側に来ると一気に雰囲気が変わるのね。この道散歩するのってものすご久しぶり。" style="background-image:url(images/fav-sprite-2.jpg);background-position:80% 100%"></div></a><div class="meta"><p class="label">岡山城側に来ると一気に雰囲気が変わるのね。この道散歩するのってものすご久しぶり。</p><p class="sub"><span class="date">2021.01.05</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/CJqeQwzlASL/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="若い衆もそうでもない衆も旭川もみんなゆっくりしていた。" style="background-image:url(images/fav-sprite-2.jpg);background-position:100% 100%"></div></a><div class="meta"><p class="label">若い衆もそうでもない衆も旭川もみんなゆっくりしていた。</p><p class="sub"><span class="date">2021.01.05</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CJenStmhEH-/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="近所寺で明けましておめでとうした。参拝の人々は例年より少なめな感じ。寒いからか空" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 0%"></div></a><div class="meta"><p class="label">近所寺で明けましておめでとうした。参拝の人々は例年より少なめな感じ。寒いからか空</p><p class="sub"><span class="date">2020.12.31</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CHvBYMKlcLd/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="青山一丁目からポクポク歩いて権田原まで行く。若かりし頃は全く縁が無かった場所だけ" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 0%"></div></a><div class="meta"><p class="label">青山一丁目からポクポク歩いて権田原まで行く。若かりし頃は全く縁が無かった場所だけ</p><p class="sub"><span class="date">2020.11.18</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CHvAoCjlnlS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="とてもとてもよいポテルだった。" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 0%"></div></a><div class="meta"><p class="label">とてもとてもよいポテルだった。</p><p class="sub"><span class="date">2020.11.18</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CHsM40vlUpv/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="JALの珈琲カップがうれしくて撮りたいのにしっぱいしまくるやつ。" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 0%"></div></a><div class="meta"><p class="label">JALの珈琲カップがうれしくて撮りたいのにしっぱいしまくるやつ。</p><p class="sub"><span class="date">2020.11.17</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CHFqEckFgLF/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="備中松山城" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 0%"></div></a><div class="meta"><p class="label">備中松山城</p><p class="sub"><span class="date">2020.11.02</span></p></div></article>
+<article class="card" data-tags="カメラと撮ること"><a href="https://www.instagram.com/p/CHFry-WF9hB/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="先人たちの液晶に写っているやつを眺めて真似して縦で撮ってみたやつ。" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 0%"></div></a><div class="meta"><p class="label">先人たちの液晶に写っているやつを眺めて真似して縦で撮ってみたやつ。</p><p class="sub"><span class="date">2020.11.02</span><span class="tag">カメラと撮ること</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CHEdoglF-aC/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="日本昔ばなしの夫婦岩、じろちゃんピオーネの故郷久しぶり。" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 11.1111%"></div></a><div class="meta"><p class="label">日本昔ばなしの夫婦岩、じろちゃんピオーネの故郷久しぶり。</p><p class="sub"><span class="date">2020.11.01</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CGn6sNrF7aI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="有知残の昼知残にお呼ばれ。なんつー贅沢お昼ごはんなんじゃろか。おかっぱのヒトの包" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 11.1111%"></div></a><div class="meta"><p class="label">有知残の昼知残にお呼ばれ。なんつー贅沢お昼ごはんなんじゃろか。おかっぱのヒトの包</p><p class="sub"><span class="date">2020.10.21</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CGFMR1-F1k2/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="釧網本線（せんもうほんせん）" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 11.1111%"></div></a><div class="meta"><p class="label">釧網本線（せんもうほんせん）</p><p class="sub"><span class="date">2020.10.08</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CFx6XBvBFrM/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="通勤動画。足守川の様子" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 11.1111%"></div></a><div class="meta"><p class="label">通勤動画。足守川の様子</p><p class="sub"><span class="date">2020.09.30</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/CEghsowFFYk/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="板の上だと余裕なおもちさん" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 11.1111%"></div></a><div class="meta"><p class="label">板の上だと余裕なおもちさん</p><p class="sub"><span class="date">2020.08.30</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/CCQmNCalMSt/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="カレーを食べると元気になる教" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 11.1111%"></div></a><div class="meta"><p class="label">カレーを食べると元気になる教</p><p class="sub"><span class="date">2020.07.05</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/CBvdcMHl2gV/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="いちごグラス" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 22.2222%"></div></a><div class="meta"><p class="label">いちごグラス</p><p class="sub"><span class="date">2020.06.22</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B_bztjplPER/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今日は倉敷市長選挙と市議会議員補欠選挙があった。その後岡山市の東区でご用を済ませ" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 22.2222%"></div></a><div class="meta"><p class="label">今日は倉敷市長選挙と市議会議員補欠選挙があった。その後岡山市の東区でご用を済ませ</p><p class="sub"><span class="date">2020.04.25</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B_AQMErFo2F/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="通勤路" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 22.2222%"></div></a><div class="meta"><p class="label">通勤路</p><p class="sub"><span class="date">2020.04.15</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/B9hAPX0lsUH/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ガラコしたいな、帰り道。雨が踊ってた。" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 22.2222%"></div></a><div class="meta"><p class="label">ガラコしたいな、帰り道。雨が踊ってた。</p><p class="sub"><span class="date">2020.03.09</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/B9VSpV-FeQH/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おかっぱのヒトとおもちさん" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 22.2222%"></div></a><div class="meta"><p class="label">おかっぱのヒトとおもちさん</p><p class="sub"><span class="date">2020.03.04</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B752xZulJKp/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今月からちゃんと書道のお稽古に行くことにした。とりあえず今のところ「お稽古に行く" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 22.2222%"></div></a><div class="meta"><p class="label">今月からちゃんと書道のお稽古に行くことにした。とりあえず今のところ「お稽古に行く</p><p class="sub"><span class="date">2020.01.29</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B7c7gJlFvqz/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="Hassan" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 33.3333%"></div></a><div class="meta"><p class="label">Hassan</p><p class="sub"><span class="date">2020.01.17</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B7Dj6-SFWoI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2020/01/08" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 33.3333%"></div></a><div class="meta"><p class="label">2020/01/08</p><p class="sub"><span class="date">2020.01.08</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B69nc66lGqA/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="カメラの測光モードというのがわかってなかったので Jordan🇯🇴 P.P." style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 33.3333%"></div></a><div class="meta"><p class="label">カメラの測光モードというのがわかってなかったので Jordan🇯🇴 P.P.</p><p class="sub"><span class="date">2020.01.05</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B64ZxTGFyFS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="Jordan🇯🇴 P.P. Omochi 氏とSanmah（サンマー）" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 33.3333%"></div></a><div class="meta"><p class="label">Jordan🇯🇴 P.P. Omochi 氏とSanmah（サンマー）</p><p class="sub"><span class="date">2020.01.03</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/B5MQv7fl8Lx/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="夜の首里城。お昼間は何度か訪れたことはあるけど夜は初めて。barに行くのをやめて" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 33.3333%"></div></a><div class="meta"><p class="label">夜の首里城。お昼間は何度か訪れたことはあるけど夜は初めて。barに行くのをやめて</p><p class="sub"><span class="date">2019.11.22</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B4jQiHqFeIr/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2019/11/07 【日記】この2ヶ月ほど元気だけど元気がなかった。楽しいこと" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 33.3333%"></div></a><div class="meta"><p class="label">2019/11/07 【日記】この2ヶ月ほど元気だけど元気がなかった。楽しいこと</p><p class="sub"><span class="date">2019.11.06</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/B4UxYo2FjEQ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おもちさん、Jordan🇯🇴家に来たときからすると、倍ぐらい大きくなった。" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 44.4444%"></div></a><div class="meta"><p class="label">おもちさん、Jordan🇯🇴家に来たときからすると、倍ぐらい大きくなった。</p><p class="sub"><span class="date">2019.11.01</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/B4RGIc6lmbp/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2019/10/30 蔭凉寺" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 44.4444%"></div></a><div class="meta"><p class="label">2019/10/30 蔭凉寺</p><p class="sub"><span class="date">2019.10.30</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B3UaCMKl6Mm/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2019/10/07" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 44.4444%"></div></a><div class="meta"><p class="label">2019/10/07</p><p class="sub"><span class="date">2019.10.07</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B28ClAVFiPz/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2019/09/08 渋さ知らズ at 岡山蔭凉寺の記録。" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 44.4444%"></div></a><div class="meta"><p class="label">2019/09/08 渋さ知らズ at 岡山蔭凉寺の記録。</p><p class="sub"><span class="date">2019.09.27</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B2GESaalYkT/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="どこかのパフェー、おいしかった。" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 44.4444%"></div></a><div class="meta"><p class="label">どこかのパフェー、おいしかった。</p><p class="sub"><span class="date">2019.09.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B1_Y3kmFT2K/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="廃墟になってる立派なお屋敷。住みたい。" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 44.4444%"></div></a><div class="meta"><p class="label">廃墟になってる立派なお屋敷。住みたい。</p><p class="sub"><span class="date">2019.09.04</span></p></div></article>
+<article class="card" data-tags="カメラと撮ること"><a href="https://www.instagram.com/p/B1WOEb3laBu/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="AGFAの使い捨て水中カメラが素晴らしい……" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 55.5556%"></div></a><div class="meta"><p class="label">AGFAの使い捨て水中カメラが素晴らしい……</p><p class="sub"><span class="date">2019.08.19</span><span class="tag">カメラと撮ること</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/B1DnzS0F-kC/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ちっさいともだちと朝の海であそんだ。" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 55.5556%"></div></a><div class="meta"><p class="label">ちっさいともだちと朝の海であそんだ。</p><p class="sub"><span class="date">2019.08.12</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/B1DIJDjF6Nh/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="陽が落ちた後の空" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 55.5556%"></div></a><div class="meta"><p class="label">陽が落ちた後の空</p><p class="sub"><span class="date">2019.08.11</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bz7bVWUFU0Z/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2019/07/14" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 55.5556%"></div></a><div class="meta"><p class="label">2019/07/14</p><p class="sub"><span class="date">2019.07.15</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bz7ddZTlFWT/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="とてもかわいらしく愉快な人人" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 55.5556%"></div></a><div class="meta"><p class="label">とてもかわいらしく愉快な人人</p><p class="sub"><span class="date">2019.07.15</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/ByuxrOxFdlF/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="Jordan Hiro Bikke氏と小旅行。「いろどりやま」山のヌシを描く笑達" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 55.5556%"></div></a><div class="meta"><p class="label">Jordan Hiro Bikke氏と小旅行。「いろどりやま」山のヌシを描く笑達</p><p class="sub"><span class="date">2019.06.15</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BywpSDuFj3z/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="最高峰の梅酒祭り！" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 66.6667%"></div></a><div class="meta"><p class="label">最高峰の梅酒祭り！</p><p class="sub"><span class="date">2019.06.15</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/ByDCIVrAINT/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="空前絶後のお寿司ブームを制覇した！！" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 66.6667%"></div></a><div class="meta"><p class="label">空前絶後のお寿司ブームを制覇した！！</p><p class="sub"><span class="date">2019.05.29</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BxpOVEClc2a/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ちくわを食べながら「タンパク質とは何か」を考える通勤路。" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 66.6667%"></div></a><div class="meta"><p class="label">ちくわを食べながら「タンパク質とは何か」を考える通勤路。</p><p class="sub"><span class="date">2019.05.19</span></p></div></article>
+<article class="card" data-tags="カメラと撮ること"><a href="https://www.instagram.com/p/BxlZsVOlE02/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】45さいと22さい。22さいのカメラはNikonのFG-20。" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 66.6667%"></div></a><div class="meta"><p class="label">【日記】45さいと22さい。22さいのカメラはNikonのFG-20。</p><p class="sub"><span class="date">2019.05.17</span><span class="tag">カメラと撮ること</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BxZEw9lnwT6/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="気持ちのよい場所だったな。いつもの水の都とちょい違ったなー。" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 66.6667%"></div></a><div class="meta"><p class="label">気持ちのよい場所だったな。いつもの水の都とちょい違ったなー。</p><p class="sub"><span class="date">2019.05.12</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BxZFK4JnwUa/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="いいタイミングだったので飲みに行くことに。" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 66.6667%"></div></a><div class="meta"><p class="label">いいタイミングだったので飲みに行くことに。</p><p class="sub"><span class="date">2019.05.12</span></p></div></article>
+<article class="card" data-tags="わたし"><a href="https://www.instagram.com/p/BwzQDhInlqO/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おかっぱのヒトが撮ってくれたわたし。超かっけー！！！" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 77.7778%"></div></a><div class="meta"><p class="label">おかっぱのヒトが撮ってくれたわたし。超かっけー！！！</p><p class="sub"><span class="date">2019.04.28</span><span class="tag">わたし</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BwgeSOWnCjJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="アイス珈琲の種をつくるおしごと。" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 77.7778%"></div></a><div class="meta"><p class="label">アイス珈琲の種をつくるおしごと。</p><p class="sub"><span class="date">2019.04.20</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/BwOEPAgnrNo/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="県庁通りを雨の中ぽくぽくと歩いていたら出会い頭のカニさん。" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 77.7778%"></div></a><div class="meta"><p class="label">県庁通りを雨の中ぽくぽくと歩いていたら出会い頭のカニさん。</p><p class="sub"><span class="date">2019.04.13</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BwLlHannqbc/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今井ちゃんみたいなJordan Asogi Danna氏" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 77.7778%"></div></a><div class="meta"><p class="label">今井ちゃんみたいなJordan Asogi Danna氏</p><p class="sub"><span class="date">2019.04.12</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bv8yxONHKwZ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おかっぱのヒトが撮ってくれた象印のわたし。" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 77.7778%"></div></a><div class="meta"><p class="label">おかっぱのヒトが撮ってくれた象印のわたし。</p><p class="sub"><span class="date">2019.04.07</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BvGLfluHouF/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="三浦半島かな。羽田に到着するときの景色は素晴らしかったな。" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 77.7778%"></div></a><div class="meta"><p class="label">三浦半島かな。羽田に到着するときの景色は素晴らしかったな。</p><p class="sub"><span class="date">2019.03.16</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/BvCLe-IHKrW/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="岡山桃太郎空港" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 88.8889%"></div></a><div class="meta"><p class="label">岡山桃太郎空港</p><p class="sub"><span class="date">2019.03.15</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/BvDLFGQHB5D/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="きのうまで雪なんて何にもなかったのに今朝、起きたら雪国になってた。オビヒロスクの" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 88.8889%"></div></a><div class="meta"><p class="label">きのうまで雪なんて何にもなかったのに今朝、起きたら雪国になってた。オビヒロスクの</p><p class="sub"><span class="date">2019.03.15</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BvCGnsdnTDG/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="羽田→帯広" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 88.8889%"></div></a><div class="meta"><p class="label">羽田→帯広</p><p class="sub"><span class="date">2019.03.15</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/BtvbBAjHnZw/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="夜Konishi Koffeeでお食事。普段は珈琲屋さんなのにこの日は特別な夜営" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 88.8889%"></div></a><div class="meta"><p class="label">夜Konishi Koffeeでお食事。普段は珈琲屋さんなのにこの日は特別な夜営</p><p class="sub"><span class="date">2019.02.11</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BtMlKP3HcHy/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】1999年1月1日に岡山行きの新幹線トレインに泣きながら乗って20年、大" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 88.8889%"></div></a><div class="meta"><p class="label">【日記】1999年1月1日に岡山行きの新幹線トレインに泣きながら乗って20年、大</p><p class="sub"><span class="date">2019.01.28</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/BtCtXcDHgw5/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="先週の足守川、空がかっこよかった。" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 88.8889%"></div></a><div class="meta"><p class="label">先週の足守川、空がかっこよかった。</p><p class="sub"><span class="date">2019.01.24</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/BshRd8Zn731/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】金曜日の朝の通勤路。" style="background-image:url(images/fav-sprite-3.jpg);background-position:0% 100%"></div></a><div class="meta"><p class="label">【日記】金曜日の朝の通勤路。</p><p class="sub"><span class="date">2019.01.11</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags="カメラと撮ること"><a href="https://www.instagram.com/p/BsCI32KHx-O/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】12月の頭に「もうgx7使わずライカ大佐だけで撮っちゃうもんねー」とか宣" style="background-image:url(images/fav-sprite-3.jpg);background-position:20% 100%"></div></a><div class="meta"><p class="label">【日記】12月の頭に「もうgx7使わずライカ大佐だけで撮っちゃうもんねー」とか宣</p><p class="sub"><span class="date">2018.12.30</span><span class="tag">カメラと撮ること</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/Bq7fiEkH4fO/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="瀬戸大橋の下をくぐったのって、小学生の頃に建設中の瀬戸大橋見学行ったとき以来かも" style="background-image:url(images/fav-sprite-3.jpg);background-position:40% 100%"></div></a><div class="meta"><p class="label">瀬戸大橋の下をくぐったのって、小学生の頃に建設中の瀬戸大橋見学行ったとき以来かも</p><p class="sub"><span class="date">2018.12.03</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BqykJhTHE96/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="もうすぐ" style="background-image:url(images/fav-sprite-3.jpg);background-position:60% 100%"></div></a><div class="meta"><p class="label">もうすぐ</p><p class="sub"><span class="date">2018.11.29</span></p></div></article>
+<article class="card" data-tags="カメラと撮ること"><a href="https://www.instagram.com/p/Bp4fctcHewM/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="たいへん楽しすぎてほとんど写真撮ってないからホテルに戻って記念撮影。めっちゃたの" style="background-image:url(images/fav-sprite-3.jpg);background-position:80% 100%"></div></a><div class="meta"><p class="label">たいへん楽しすぎてほとんど写真撮ってないからホテルに戻って記念撮影。めっちゃたの</p><p class="sub"><span class="date">2018.11.07</span><span class="tag">カメラと撮ること</span></p></div></article>
+<article class="card" data-tags="わたし"><a href="https://www.instagram.com/p/BpZzArYlaoV/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="いまのわたし、20年前のわたし。同じ服を着ている（服も20年経過）。" style="background-image:url(images/fav-sprite-3.jpg);background-position:100% 100%"></div></a><div class="meta"><p class="label">いまのわたし、20年前のわたし。同じ服を着ている（服も20年経過）。</p><p class="sub"><span class="date">2018.10.26</span><span class="tag">わたし</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/BpRh6yDFGde/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="雨が降ると世の中がカラフルになるね。" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 0%"></div></a><div class="meta"><p class="label">雨が降ると世の中がカラフルになるね。</p><p class="sub"><span class="date">2018.10.23</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags="わたし"><a href="https://www.instagram.com/p/Boo0xaHleC_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="姉上が撮影したわたし。なんつー最高のわたしを撮るんだほんまに！！" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 0%"></div></a><div class="meta"><p class="label">姉上が撮影したわたし。なんつー最高のわたしを撮るんだほんまに！！</p><p class="sub"><span class="date">2018.10.07</span><span class="tag">わたし</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BofuQYol1OH/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="溌剌としたおヒトがやってきたハツラツハツラツ！" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 0%"></div></a><div class="meta"><p class="label">溌剌としたおヒトがやってきたハツラツハツラツ！</p><p class="sub"><span class="date">2018.10.03</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/BoBFFWmlt6D/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="カラフルな大都会岡山" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 0%"></div></a><div class="meta"><p class="label">カラフルな大都会岡山</p><p class="sub"><span class="date">2018.09.21</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BnvDAzZlJy3/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ともだちのお父さんが亡くなった。" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 0%"></div></a><div class="meta"><p class="label">ともだちのお父さんが亡くなった。</p><p class="sub"><span class="date">2018.09.14</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/Bnl4DKaF4wy/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="夜の大都会岡山。クリオネ輝いてる。" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 0%"></div></a><div class="meta"><p class="label">夜の大都会岡山。クリオネ輝いてる。</p><p class="sub"><span class="date">2018.09.11</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/BnL-6VLFsaC/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="超久しぶりにお寿司！全てが最高峰だった！" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 11.1111%"></div></a><div class="meta"><p class="label">超久しぶりにお寿司！全てが最高峰だった！</p><p class="sub"><span class="date">2018.09.01</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags="カメラと撮ること"><a href="https://www.instagram.com/p/BmYdfd3FxEo/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="いっせいさんが撮ってくれたわたし。めっちゃたのしそうw" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 11.1111%"></div></a><div class="meta"><p class="label">いっせいさんが撮ってくれたわたし。めっちゃたのしそうw</p><p class="sub"><span class="date">2018.08.12</span><span class="tag">カメラと撮ること</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/Bl-bA8pFQjP/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="かえりみちの空がすごかったよ。" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 11.1111%"></div></a><div class="meta"><p class="label">かえりみちの空がすごかったよ。</p><p class="sub"><span class="date">2018.08.02</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bl9iZRulzIS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今井ちゃんぐいぐい、あゆむちゃんにっこし。" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 11.1111%"></div></a><div class="meta"><p class="label">今井ちゃんぐいぐい、あゆむちゃんにっこし。</p><p class="sub"><span class="date">2018.08.01</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bl6S4rMlKRU/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="パソコンでRAW現像やってみるみる。こないだの空、なんとなくこんな感じだった気が" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 11.1111%"></div></a><div class="meta"><p class="label">パソコンでRAW現像やってみるみる。こないだの空、なんとなくこんな感じだった気が</p><p class="sub"><span class="date">2018.07.31</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BlnFgSrFQPd/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【日記】岡山駅から吉備線に乗り、間違えたことに気がついて備前三門駅で慌てて降りる" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 11.1111%"></div></a><div class="meta"><p class="label">【日記】岡山駅から吉備線に乗り、間違えたことに気がついて備前三門駅で慌てて降りる</p><p class="sub"><span class="date">2018.07.24</span></p></div></article>
+<article class="card" data-tags="水辺 通勤路・帰り道"><a href="https://www.instagram.com/p/BlCD7vhFJeA/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今朝と先週金曜日の朝の足守川笹ヶ瀬川合流点付近。今日久しぶりに通勤路通った。金曜" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 22.2222%"></div></a><div class="meta"><p class="label">今朝と先週金曜日の朝の足守川笹ヶ瀬川合流点付近。今日久しぶりに通勤路通った。金曜</p><p class="sub"><span class="date">2018.07.09</span><span class="tag">水辺</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/BknPiaZFx1_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="東京駅で座って写真撮る。" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 22.2222%"></div></a><div class="meta"><p class="label">東京駅で座って写真撮る。</p><p class="sub"><span class="date">2018.06.29</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BkgWgiDlyLA/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="愉快な仲間たち、偶然皆白い。" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 22.2222%"></div></a><div class="meta"><p class="label">愉快な仲間たち、偶然皆白い。</p><p class="sub"><span class="date">2018.06.26</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BiFDrQqlk1J/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="のりたまうにたまたまたまチーム。チーム海産物の人人、ゆーたちに会いたかったのよ。" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 22.2222%"></div></a><div class="meta"><p class="label">のりたまうにたまたまたまチーム。チーム海産物の人人、ゆーたちに会いたかったのよ。</p><p class="sub"><span class="date">2018.04.27</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bg2enUHnhjI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="目の前にタンクローリーが居るとしあわせな気持ちになる。" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 22.2222%"></div></a><div class="meta"><p class="label">目の前にタンクローリーが居るとしあわせな気持ちになる。</p><p class="sub"><span class="date">2018.03.27</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bf-aYzhHezI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="佐世保行きの電車はきっと向こうからやってくる。" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 22.2222%"></div></a><div class="meta"><p class="label">佐世保行きの電車はきっと向こうからやってくる。</p><p class="sub"><span class="date">2018.03.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Bf-3zMdHDbL/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="向こう岸の明かりが気になって歩道橋登る。" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 33.3333%"></div></a><div class="meta"><p class="label">向こう岸の明かりが気になって歩道橋登る。</p><p class="sub"><span class="date">2018.03.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BbPIcwrFobg/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="母上が亡くなった。とてもとても可愛らしく、自分の興味があることについてとても貪欲" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 33.3333%"></div></a><div class="meta"><p class="label">母上が亡くなった。とてもとても可愛らしく、自分の興味があることについてとても貪欲</p><p class="sub"><span class="date">2017.11.08</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/Ba47x4Zl0aD/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="由緒正しいとこでおかっぱのヒトが！" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 33.3333%"></div></a><div class="meta"><p class="label">由緒正しいとこでおかっぱのヒトが！</p><p class="sub"><span class="date">2017.10.30</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BaOowfQFmBg/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2017-10-14" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 33.3333%"></div></a><div class="meta"><p class="sub"><span class="date">2017.10.14</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BY2rUrElKFW/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="こじさんぶちおさんご結婚おめでとう！！" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 33.3333%"></div></a><div class="meta"><p class="label">こじさんぶちおさんご結婚おめでとう！！</p><p class="sub"><span class="date">2017.09.10</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/BYWj9n2FDSd/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="きのうのかえりみち" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 33.3333%"></div></a><div class="meta"><p class="label">きのうのかえりみち</p><p class="sub"><span class="date">2017.08.28</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BX4kb1pFC_T/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="眼力が強めのおヒトに捕獲された" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 44.4444%"></div></a><div class="meta"><p class="label">眼力が強めのおヒトに捕獲された</p><p class="sub"><span class="date">2017.08.16</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BXQFa8RF4Ta/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="こんな感じの空。西バイパスのココの風景好き。" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 44.4444%"></div></a><div class="meta"><p class="label">こんな感じの空。西バイパスのココの風景好き。</p><p class="sub"><span class="date">2017.08.01</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BXNo-FDlECn/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="「どや？」" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 44.4444%"></div></a><div class="meta"><p class="label">「どや？」</p><p class="sub"><span class="date">2017.07.31</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BVcIIG-FJxJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="真ん中のヒト、あの顔文字にそっくし。左のおヒトは若干引き気味。右のおヒトとミラク" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 44.4444%"></div></a><div class="meta"><p class="label">真ん中のヒト、あの顔文字にそっくし。左のおヒトは若干引き気味。右のおヒトとミラク</p><p class="sub"><span class="date">2017.06.17</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BVKK7ZYFSg9/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="あまりのテンションの高さに、隣に座っているこのお方のおかあさまは若干引き気味でし" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 44.4444%"></div></a><div class="meta"><p class="label">あまりのテンションの高さに、隣に座っているこのお方のおかあさまは若干引き気味でし</p><p class="sub"><span class="date">2017.06.10</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/BUksDEZFK0Y/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ループ橋動画" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 44.4444%"></div></a><div class="meta"><p class="label">ループ橋動画</p><p class="sub"><span class="date">2017.05.26</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BUHNeTulrIp/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今日のお空がすごくきれいだった。海が燃えてる感じ。" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 55.5556%"></div></a><div class="meta"><p class="label">今日のお空がすごくきれいだった。海が燃えてる感じ。</p><p class="sub"><span class="date">2017.05.15</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BS8mXx4lVFq/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="かわいいHassan！！" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 55.5556%"></div></a><div class="meta"><p class="label">かわいいHassan！！</p><p class="sub"><span class="date">2017.04.16</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BQnmc--lC7G/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="見守られている。" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 55.5556%"></div></a><div class="meta"><p class="label">見守られている。</p><p class="sub"><span class="date">2017.02.17</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BMUEySWBMjN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="サヨナラ大都会岡山の変な（髪型の）3人組！" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 55.5556%"></div></a><div class="meta"><p class="label">サヨナラ大都会岡山の変な（髪型の）3人組！</p><p class="sub"><span class="date">2016.11.02</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/BMMU9_BBifN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="深刻なウォーリーさんをやっていただいた後、楽しいウォーリーさんバージョン。札幌シ" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 55.5556%"></div></a><div class="meta"><p class="label">深刻なウォーリーさんをやっていただいた後、楽しいウォーリーさんバージョン。札幌シ</p><p class="sub"><span class="date">2016.10.30</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags="夜の街"><a href="https://www.instagram.com/p/BMBs4_PhX9H/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="オツカイが長くなって夜になった。ココの橋の夜も好きだ。" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 55.5556%"></div></a><div class="meta"><p class="label">オツカイが長くなって夜になった。ココの橋の夜も好きだ。</p><p class="sub"><span class="date">2016.10.26</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BL6Plo1hS9m/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="おめでとうおめでとう！" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 66.6667%"></div></a><div class="meta"><p class="label">おめでとうおめでとう！</p><p class="sub"><span class="date">2016.10.23</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BL6P-zhhXIy/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="「いらっしゃいませ」" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 66.6667%"></div></a><div class="meta"><p class="label">「いらっしゃいませ」</p><p class="sub"><span class="date">2016.10.23</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/BLvt0I7gsP0/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="朝のやつ（の帰り道" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 66.6667%"></div></a><div class="meta"><p class="label">朝のやつ（の帰り道</p><p class="sub"><span class="date">2016.10.19</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BLLxJ78hgVl/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="海鮮丼の海鮮側が山盛りの海鮮丼を食べたい。うに食べたいウニ。" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 66.6667%"></div></a><div class="meta"><p class="label">海鮮丼の海鮮側が山盛りの海鮮丼を食べたい。うに食べたいウニ。</p><p class="sub"><span class="date">2016.10.05</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/BJ_2OIoB3bp/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ワニさん" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 66.6667%"></div></a><div class="meta"><p class="label">ワニさん</p><p class="sub"><span class="date">2016.09.05</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BJpxhUChLpi/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="サバウツガー！" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 66.6667%"></div></a><div class="meta"><p class="label">サバウツガー！</p><p class="sub"><span class="date">2016.08.28</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BJpweFchW1l/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ずごい" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 77.7778%"></div></a><div class="meta"><p class="label">ずごい</p><p class="sub"><span class="date">2016.08.28</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BJm2uQ2hCKu/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="海に続く道" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 77.7778%"></div></a><div class="meta"><p class="label">海に続く道</p><p class="sub"><span class="date">2016.08.27</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BJJ6KB2BnBi/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="コニ家のトニさんとワタルさんとモウさん。コニさんは画面の左側に隠れている。" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 77.7778%"></div></a><div class="meta"><p class="label">コニ家のトニさんとワタルさんとモウさん。コニさんは画面の左側に隠れている。</p><p class="sub"><span class="date">2016.08.15</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/BJFckYdBL9M/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="カレーだ！！" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 77.7778%"></div></a><div class="meta"><p class="label">カレーだ！！</p><p class="sub"><span class="date">2016.08.14</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BJFoH5Ahl1X/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="またね。" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 77.7778%"></div></a><div class="meta"><p class="label">またね。</p><p class="sub"><span class="date">2016.08.14</span></p></div></article>
+<article class="card" data-tags="乗り物と移動"><a href="https://www.instagram.com/p/BIAOj6Dhwy6/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="夜の飛行機から街を眺めるの、好きだ。光が宝石みたい。" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 77.7778%"></div></a><div class="meta"><p class="label">夜の飛行機から街を眺めるの、好きだ。光が宝石みたい。</p><p class="sub"><span class="date">2016.07.18</span><span class="tag">乗り物と移動</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BHJaQbgjSgo/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="モノレール久しぶり！！たのしい！！" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 88.8889%"></div></a><div class="meta"><p class="label">モノレール久しぶり！！たのしい！！</p><p class="sub"><span class="date">2016.06.26</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BFwQQWasreS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="神戸の球体とわたし" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 88.8889%"></div></a><div class="meta"><p class="label">神戸の球体とわたし</p><p class="sub"><span class="date">2016.05.23</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BE1QqwPMrZ8/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="宇宙戦艦ヤマトタイプのお船（だったらいいな）。橋がギューンとしとるギューン。" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 88.8889%"></div></a><div class="meta"><p class="label">宇宙戦艦ヤマトタイプのお船（だったらいいな）。橋がギューンとしとるギューン。</p><p class="sub"><span class="date">2016.04.30</span></p></div></article>
+<article class="card" data-tags="通勤路・帰り道"><a href="https://www.instagram.com/p/BCbbluhsrec/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="久しぶりに出勤。いつもの橋のとこまで来たらわたしが乗りたい乗り物No.1かぐらい" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 88.8889%"></div></a><div class="meta"><p class="label">久しぶりに出勤。いつもの橋のとこまで来たらわたしが乗りたい乗り物No.1かぐらい</p><p class="sub"><span class="date">2016.03.01</span><span class="tag">通勤路・帰り道</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/BCAQYwisra7/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="あご乗せビッケさん" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 88.8889%"></div></a><div class="meta"><p class="label">あご乗せビッケさん</p><p class="sub"><span class="date">2016.02.20</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/BA4tbBZMrdb/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="法蓮草と厚揚げのカレー" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 88.8889%"></div></a><div class="meta"><p class="label">法蓮草と厚揚げのカレー</p><p class="sub"><span class="date">2016.01.23</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/_IW9LGsrRB/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="さすがわたし。傘を持たない主義なだけあって雨あがる。" style="background-image:url(images/fav-sprite-4.jpg);background-position:0% 100%"></div></a><div class="meta"><p class="label">さすがわたし。傘を持たない主義なだけあって雨あがる。</p><p class="sub"><span class="date">2015.12.10</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/-ukvxCMrb_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ホットケーキたべてる" style="background-image:url(images/fav-sprite-4.jpg);background-position:20% 100%"></div></a><div class="meta"><p class="label">ホットケーキたべてる</p><p class="sub"><span class="date">2015.11.30</span></p></div></article>
+<article class="card" data-tags="旅"><a href="https://www.instagram.com/p/9TaPt4sre0/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="竹富島。この浜辺は子供の頃に来たことがある。" style="background-image:url(images/fav-sprite-4.jpg);background-position:40% 100%"></div></a><div class="meta"><p class="label">竹富島。この浜辺は子供の頃に来たことがある。</p><p class="sub"><span class="date">2015.10.26</span><span class="tag">旅</span></p></div></article>
+<article class="card" data-tags="乗り物と移動"><a href="https://www.instagram.com/p/9J_DoKMrSJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="新幹線トレインホームだ。西へ西へ！！" style="background-image:url(images/fav-sprite-4.jpg);background-position:60% 100%"></div></a><div class="meta"><p class="label">新幹線トレインホームだ。西へ西へ！！</p><p class="sub"><span class="date">2015.10.22</span><span class="tag">乗り物と移動</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/8S2FrwMrXe/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ワニさん！" style="background-image:url(images/fav-sprite-4.jpg);background-position:80% 100%"></div></a><div class="meta"><p class="label">ワニさん！</p><p class="sub"><span class="date">2015.10.01</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/8S1-F5MrXN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="凛々しい" style="background-image:url(images/fav-sprite-4.jpg);background-position:100% 100%"></div></a><div class="meta"><p class="label">凛々しい</p><p class="sub"><span class="date">2015.10.01</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/8N68f7Mrc5/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="この辺のお魚、超好みだ！" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 0%"></div></a><div class="meta"><p class="label">この辺のお魚、超好みだ！</p><p class="sub"><span class="date">2015.09.29</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/7jWngXsrVO/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ともだちの結婚披露パーティーだった！" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 0%"></div></a><div class="meta"><p class="label">ともだちの結婚披露パーティーだった！</p><p class="sub"><span class="date">2015.09.12</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/57MkKOMrV-/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="超笑顔のHassan！トトロの猫バスにそっくし！" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 0%"></div></a><div class="meta"><p class="label">超笑顔のHassan！トトロの猫バスにそっくし！</p><p class="sub"><span class="date">2015.08.03</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/5JLdl-MrXu/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="こんにちは！水の都！" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 0%"></div></a><div class="meta"><p class="label">こんにちは！水の都！</p><p class="sub"><span class="date">2015.07.14</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/3tWewwMrYN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="わたしの将来の住処に重機が入ってた。。" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 0%"></div></a><div class="meta"><p class="label">わたしの将来の住処に重機が入ってた。。</p><p class="sub"><span class="date">2015.06.09</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/3lpRDQsrYo/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="GLENMORANGIE DORNOCH" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 0%"></div></a><div class="meta"><p class="label">GLENMORANGIE DORNOCH</p><p class="sub"><span class="date">2015.06.06</span></p></div></article>
+<article class="card" data-tags="食と酒と珈琲"><a href="https://www.instagram.com/p/3VqllwsrdQ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ネパールの家庭料理カレーたべた！" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 11.1111%"></div></a><div class="meta"><p class="label">ネパールの家庭料理カレーたべた！</p><p class="sub"><span class="date">2015.05.31</span><span class="tag">食と酒と珈琲</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/220MrZsrR7/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="マンションの植え込み眺めたら雨が粒粒になってた" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 11.1111%"></div></a><div class="meta"><p class="label">マンションの植え込み眺めたら雨が粒粒になってた</p><p class="sub"><span class="date">2015.05.19</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/2yLkx3MrWx/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="結婚式" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 11.1111%"></div></a><div class="meta"><p class="label">結婚式</p><p class="sub"><span class="date">2015.05.17</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/2i2wshMrZ8/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="朝、起きたら亀さんがにっこししとった。" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 11.1111%"></div></a><div class="meta"><p class="label">朝、起きたら亀さんがにっこししとった。</p><p class="sub"><span class="date">2015.05.11</span><span class="tag">どうぶつ</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/2Fn6tEsrVv/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="大都会岡山だ。暑い" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 11.1111%"></div></a><div class="meta"><p class="label">大都会岡山だ。暑い</p><p class="sub"><span class="date">2015.04.29</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/174NMWMrSh/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="海に溶けてった。弔い" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 11.1111%"></div></a><div class="meta"><p class="label">海に溶けてった。弔い</p><p class="sub"><span class="date">2015.04.26</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/174diqMrS-/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="海葬" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 22.2222%"></div></a><div class="meta"><p class="label">海葬</p><p class="sub"><span class="date">2015.04.26</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/14_2Z3MrUF/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="青と白の世界に旅立った！" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 22.2222%"></div></a><div class="meta"><p class="label">青と白の世界に旅立った！</p><p class="sub"><span class="date">2015.04.25</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/1VtV-BsrSp/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今日のモデルさん" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 22.2222%"></div></a><div class="meta"><p class="label">今日のモデルさん</p><p class="sub"><span class="date">2015.04.11</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/0xnYtMMrfn/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="出雲阿国さん" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 22.2222%"></div></a><div class="meta"><p class="label">出雲阿国さん</p><p class="sub"><span class="date">2015.03.28</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/0meglAMrc2/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="流れるHassan" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 22.2222%"></div></a><div class="meta"><p class="label">流れるHassan</p><p class="sub"><span class="date">2015.03.23</span></p></div></article>
+<article class="card" data-tags="わたし"><a href="https://www.instagram.com/p/0l4RXkMrfx/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="銀のたまごとわたし（Portal）" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 22.2222%"></div></a><div class="meta"><p class="label">銀のたまごとわたし（Portal）</p><p class="sub"><span class="date">2015.03.23</span><span class="tag">わたし</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/0PChB2MrZ_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="念願の！ソフトクリームを食べた！プレミアムベルギーチョコレートソフトクリームだ！" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 33.3333%"></div></a><div class="meta"><p class="label">念願の！ソフトクリームを食べた！プレミアムベルギーチョコレートソフトクリームだ！</p><p class="sub"><span class="date">2015.03.14</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/z_hJ4kMrZT/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="名古屋のテレビ塔、この日は緑色に光ってた。緑内障の日だとかで、いつもとは違う特別" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 33.3333%"></div></a><div class="meta"><p class="label">名古屋のテレビ塔、この日は緑色に光ってた。緑内障の日だとかで、いつもとは違う特別</p><p class="sub"><span class="date">2015.03.08</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/zrCpHXMreI/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="鉄骨美" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 33.3333%"></div></a><div class="meta"><p class="label">鉄骨美</p><p class="sub"><span class="date">2015.02.28</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/yiw5HwMraa/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="京阪Hassan、おけいはん" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 33.3333%"></div></a><div class="meta"><p class="label">京阪Hassan、おけいはん</p><p class="sub"><span class="date">2015.01.31</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/xYkjszMrY3/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="見慣れない風景だ" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 33.3333%"></div></a><div class="meta"><p class="label">見慣れない風景だ</p><p class="sub"><span class="date">2015.01.02</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/wJfWTlMrez/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="BALVENIE 12年" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 33.3333%"></div></a><div class="meta"><p class="label">BALVENIE 12年</p><p class="sub"><span class="date">2014.12.03</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/vM5DXwsrR3/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="旧ヤム邸中之島洋館。日曜日お休みというインターネッツの情報を信じずに行ってみた。" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 44.4444%"></div></a><div class="meta"><p class="label">旧ヤム邸中之島洋館。日曜日お休みというインターネッツの情報を信じずに行ってみた。</p><p class="sub"><span class="date">2014.11.09</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/uXaDiZMrbC/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="朝の阿智神社の空気は美しかった" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 44.4444%"></div></a><div class="meta"><p class="label">朝の阿智神社の空気は美しかった</p><p class="sub"><span class="date">2014.10.20</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/uXe10LsreJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="後を走ってたカポー" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 44.4444%"></div></a><div class="meta"><p class="label">後を走ってたカポー</p><p class="sub"><span class="date">2014.10.20</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/uXermcMrd_/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="スカイサイクルの怖いポイント、瀬戸内海が物凄く美しかった" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 44.4444%"></div></a><div class="meta"><p class="label">スカイサイクルの怖いポイント、瀬戸内海が物凄く美しかった</p><p class="sub"><span class="date">2014.10.20</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/q8a7QHsrQN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="この新しいおもちゃ、すばらしい" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 44.4444%"></div></a><div class="meta"><p class="label">この新しいおもちゃ、すばらしい</p><p class="sub"><span class="date">2014.07.26</span></p></div></article>
+<article class="card" data-tags="乗り物と移動"><a href="https://www.instagram.com/p/pibN-sMrRR/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="自転車に乗れるみたい" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 44.4444%"></div></a><div class="meta"><p class="label">自転車に乗れるみたい</p><p class="sub"><span class="date">2014.06.22</span><span class="tag">乗り物と移動</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/np8ngOsrbo/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="今日の花嫁さん" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 55.5556%"></div></a><div class="meta"><p class="label">今日の花嫁さん</p><p class="sub"><span class="date">2014.05.06</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/mHnYZhMrdE/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="超こんにちは！" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 55.5556%"></div></a><div class="meta"><p class="label">超こんにちは！</p><p class="sub"><span class="date">2014.03.29</span></p></div></article>
+<article class="card" data-tags="水辺"><a href="https://www.instagram.com/p/lcHEdAMrVP/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="水の都" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 55.5556%"></div></a><div class="meta"><p class="label">水の都</p><p class="sub"><span class="date">2014.03.12</span><span class="tag">水辺</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/jSvCgpsrak/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="すっきり晴れの日もスキだけど、このもやってる感じの朝も好きだ" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 55.5556%"></div></a><div class="meta"><p class="label">すっきり晴れの日もスキだけど、このもやってる感じの朝も好きだ</p><p class="sub"><span class="date">2014.01.17</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/jD_USrsrcz/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="不思議橋桁の不思議穴。" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 55.5556%"></div></a><div class="meta"><p class="label">不思議橋桁の不思議穴。</p><p class="sub"><span class="date">2014.01.12</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/jDh3VFMrfS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="電車に乗った" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 55.5556%"></div></a><div class="meta"><p class="label">電車に乗った</p><p class="sub"><span class="date">2014.01.11</span></p></div></article>
+<article class="card" data-tags="カメラと撮ること 夜の街"><a href="https://www.instagram.com/p/iGwDLwMrfN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="新しいカメラ、レンズ同じやつなのに夜が超キレイに撮れるのな！" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 66.6667%"></div></a><div class="meta"><p class="label">新しいカメラ、レンズ同じやつなのに夜が超キレイに撮れるのな！</p><p class="sub"><span class="date">2013.12.19</span><span class="tag">カメラと撮ること</span><span class="tag">夜の街</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/iGwQ0OMrfh/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="好きなタイプだ。" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 66.6667%"></div></a><div class="meta"><p class="label">好きなタイプだ。</p><p class="sub"><span class="date">2013.12.19</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/iGtNRQsrcE/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="gx7の何とかモードで撮ったやつ！" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 66.6667%"></div></a><div class="meta"><p class="label">gx7の何とかモードで撮ったやつ！</p><p class="sub"><span class="date">2013.12.19</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/hvL7vqsrbK/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="この辺を走りたい" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 66.6667%"></div></a><div class="meta"><p class="label">この辺を走りたい</p><p class="sub"><span class="date">2013.12.10</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/gU5XTzsrRS/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="さよなら大都会岡山！" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 66.6667%"></div></a><div class="meta"><p class="label">さよなら大都会岡山！</p><p class="sub"><span class="date">2013.11.05</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/fQ8U25MrTY/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="水の都" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 66.6667%"></div></a><div class="meta"><p class="label">水の都</p><p class="sub"><span class="date">2013.10.09</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/e16l8pMrZ6/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="旧内山下小学校" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 77.7778%"></div></a><div class="meta"><p class="label">旧内山下小学校</p><p class="sub"><span class="date">2013.09.29</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/dJYR4cMrWu/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="龍安寺輪切り" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 77.7778%"></div></a><div class="meta"><p class="label">龍安寺輪切り</p><p class="sub"><span class="date">2013.08.18</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/cuz61msrQz/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="【趣味】自分撮り" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 77.7778%"></div></a><div class="meta"><p class="label">【趣味】自分撮り</p><p class="sub"><span class="date">2013.08.07</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/cTLEPIsrdL/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="わたし" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 77.7778%"></div></a><div class="meta"><p class="label">わたし</p><p class="sub"><span class="date">2013.07.27</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/bxNGRLsrer/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ワインとお菓子" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 77.7778%"></div></a><div class="meta"><p class="label">ワインとお菓子</p><p class="sub"><span class="date">2013.07.14</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/bxaOL6srUB/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="栗頭" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 77.7778%"></div></a><div class="meta"><p class="label">栗頭</p><p class="sub"><span class="date">2013.07.14</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/beC5s2MrYs/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="2013-07-07" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 88.8889%"></div></a><div class="meta"><p class="sub"><span class="date">2013.07.07</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/bXI99ssrbN/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="由緒正しい喫茶店珈琲" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 88.8889%"></div></a><div class="meta"><p class="label">由緒正しい喫茶店珈琲</p><p class="sub"><span class="date">2013.07.04</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/a1LIcysrUJ/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="眠らない街岡山、大都会岡山" style="background-image:url(images/fav-sprite-5.jpg);background-position:40% 88.8889%"></div></a><div class="meta"><p class="label">眠らない街岡山、大都会岡山</p><p class="sub"><span class="date">2013.06.21</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/a0maP9sraY/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="中山下帝国最前線基地より" style="background-image:url(images/fav-sprite-5.jpg);background-position:60% 88.8889%"></div></a><div class="meta"><p class="label">中山下帝国最前線基地より</p><p class="sub"><span class="date">2013.06.21</span></p></div></article>
+<article class="card" data-tags="雨と雪"><a href="https://www.instagram.com/p/axXYlqMrQn/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="雨降りさん" style="background-image:url(images/fav-sprite-5.jpg);background-position:80% 88.8889%"></div></a><div class="meta"><p class="label">雨降りさん</p><p class="sub"><span class="date">2013.06.19</span><span class="tag">雨と雪</span></p></div></article>
+<article class="card" data-tags=""><a href="https://www.instagram.com/p/abhKRusrTV/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="夜明けだ" style="background-image:url(images/fav-sprite-5.jpg);background-position:100% 88.8889%"></div></a><div class="meta"><p class="label">夜明けだ</p><p class="sub"><span class="date">2013.06.11</span></p></div></article>
+<article class="card" data-tags="インフラ・構造"><a href="https://www.instagram.com/p/ZC-9hksrX3/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="橋の柱キレイ" style="background-image:url(images/fav-sprite-5.jpg);background-position:0% 100%"></div></a><div class="meta"><p class="label">橋の柱キレイ</p><p class="sub"><span class="date">2013.05.08</span><span class="tag">インフラ・構造</span></p></div></article>
+<article class="card" data-tags="どうぶつ"><a href="https://www.instagram.com/p/YrJj6bsrRX/" target="_blank" rel="noopener"><div class="spr" role="img" aria-label="ねこさんが奥手と左手からやってきた" style="background-image:url(images/fav-sprite-5.jpg);background-position:20% 100%"></div></a><div class="meta"><p class="label">ねこさんが奥手と左手からやってきた</p><p class="sub"><span class="date">2013.04.28</span><span class="tag">どうぶつ</span></p></div></article>
+</div>
+</section>
+</main>
+<footer>marukido.com</footer>
+<script>
+(function(){
+  var car=document.getElementById('carousel');
+  var dots=[].slice.call(document.querySelectorAll('.dot'));
+  function idx(){return Math.round(car.scrollLeft/car.clientWidth);}
+  function go(i){car.scrollTo({left:i*car.clientWidth,behavior:'smooth'});}
+  function sync(){var i=idx();dots.forEach(function(d,j){d.classList.toggle('active',j===i);});}
+  car.addEventListener('scroll',function(){requestAnimationFrame(sync);});
+  document.getElementById('prevBtn').addEventListener('click',function(){go(Math.max(0,idx()-1));});
+  document.getElementById('nextBtn').addEventListener('click',function(){go(Math.min(dots.length-1,idx()+1));});
+  dots.forEach(function(d,j){d.addEventListener('click',function(){go(j);});});
+  sync();
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var tags=(card.getAttribute('data-tags')||'').split(' ');
+        card.classList.toggle('hidden', !!f && tags.indexOf(f)===-1);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
